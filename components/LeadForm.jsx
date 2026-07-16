@@ -1,0 +1,39 @@
+"use client";
+
+import { Send } from "lucide-react";
+import { useState } from "react";
+
+export default function LeadForm({ title = "Start your application" }) {
+  const [submitted, setSubmitted] = useState(false);
+
+  if (submitted) {
+    return (
+      <div className="form-card success">
+        <h2>Request captured</h2>
+        <p>A V2F loan expert can use this flow to call, verify consent and continue lender matching.</p>
+      </div>
+    );
+  }
+
+  return (
+    <form className="form-card" onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }}>
+      <h2>{title}</h2>
+      <div className="input-grid">
+        <label>Name<input required placeholder="Your name" /></label>
+        <label>Mobile<input required placeholder="10 digit mobile" inputMode="tel" /></label>
+        <label>City / Location<input required placeholder="City" /></label>
+        <label>Company name<input placeholder="Employer" /></label>
+        <label>Monthly salary<input required type="number" placeholder="In-hand salary" /></label>
+        <label>Required amount<input required type="number" placeholder="Loan amount" /></label>
+      </div>
+      <label className="consent">
+        <input required type="checkbox" />
+        I consent to be contacted by V2F for loan comparison and application assistance.
+      </label>
+      <button className="primary-action full" type="submit">
+        <Send size={18} />
+        Submit Request
+      </button>
+    </form>
+  );
+}
