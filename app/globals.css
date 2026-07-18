@@ -332,6 +332,7 @@ p {
   transition: transform 520ms cubic-bezier(0.2, 0.9, 0.2, 1), opacity 180ms ease;
   opacity: 0.96;
   filter: drop-shadow(0 18px 28px rgba(7, 24, 44, 0.22));
+  will-change: transform;
 }
 
 .scout {
@@ -339,14 +340,24 @@ p {
   height: auto;
   animation: scoutFloat 3.8s ease-in-out infinite;
   transform-origin: 50% 80%;
+  --scout-flip: 1;
 }
 
 .scout-wrap.flip .scout {
-  transform: scaleX(-1);
+  --scout-flip: -1;
 }
 
 .scout-wrap.active .scout {
   animation: scoutPull 680ms ease-in-out infinite;
+}
+
+.scout-wrap.walking .scout {
+  animation: scoutWalk 560ms ease-in-out infinite;
+}
+
+.scout-wrap.opening .scout,
+.scout-wrap.holding .scout {
+  animation: scoutReach 620ms ease-out 1;
 }
 
 .pull-rope {
@@ -354,7 +365,8 @@ p {
   transition: opacity 180ms ease;
 }
 
-.scout-wrap.active .pull-rope {
+.scout-wrap.active .pull-rope,
+.scout-wrap.walking .pull-rope {
   opacity: 1;
   animation: ropeTug 520ms ease-in-out infinite;
 }
@@ -368,6 +380,44 @@ p {
 .scout-wrap.active .right-arm,
 .scout-wrap.active .pull-hand {
   animation: armTug 520ms ease-in-out infinite;
+}
+
+.scout-wrap.walking .right-arm,
+.scout-wrap.walking .pull-hand {
+  animation: armWalk 560ms ease-in-out infinite;
+}
+
+.scout-wrap.opening .right-arm,
+.scout-wrap.opening .pull-hand,
+.scout-wrap.holding .right-arm,
+.scout-wrap.holding .pull-hand {
+  animation: armReach 600ms ease-out 1;
+}
+
+.hold-card {
+  opacity: 0;
+  transform: translateX(4px) translateY(-4px) rotate(-10deg) scale(0.86);
+  transform-origin: center;
+  transition: opacity 220ms ease, transform 260ms ease;
+}
+
+.scout-wrap.opening .hold-card,
+.scout-wrap.holding .hold-card {
+  opacity: 1;
+  transform: translateX(8px) translateY(-2px) rotate(-3deg) scale(1);
+}
+
+.open-page {
+  transform-origin: left top;
+  transition: transform 280ms ease;
+}
+
+.scout-wrap.opening .open-page {
+  transform: rotate(-16deg) translateX(3px);
+}
+
+.scout-wrap.holding .open-page {
+  transform: rotate(-24deg) translateX(5px);
 }
 
 .compass {
@@ -807,10 +857,60 @@ select:focus {
 @keyframes scoutFloat {
   0%,
   100% {
-    transform: translateY(0) rotate(-1deg);
+    transform: translateY(0) rotate(-1deg) scaleX(var(--scout-flip, 1));
   }
   50% {
-    transform: translateY(-12px) rotate(1.5deg);
+    transform: translateY(-12px) rotate(1.5deg) scaleX(var(--scout-flip, 1));
+  }
+}
+
+@keyframes scoutWalk {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg) scaleX(var(--scout-flip, 1));
+  }
+  25% {
+    transform: translateY(-6px) rotate(-2.4deg) scaleX(var(--scout-flip, 1));
+  }
+  50% {
+    transform: translateY(0) rotate(0deg) scaleX(var(--scout-flip, 1));
+  }
+  75% {
+    transform: translateY(-3px) rotate(1.2deg) scaleX(var(--scout-flip, 1));
+  }
+}
+
+@keyframes scoutReach {
+  0% {
+    transform: translateY(0) rotate(-1deg) scaleX(var(--scout-flip, 1));
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.4deg) scaleX(var(--scout-flip, 1));
+  }
+  100% {
+    transform: translateY(0) rotate(-0.4deg) scaleX(var(--scout-flip, 1));
+  }
+}
+
+@keyframes armWalk {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes armReach {
+  0% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+  100% {
+    transform: rotate(8deg);
   }
 }
 

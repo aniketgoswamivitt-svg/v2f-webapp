@@ -53,10 +53,12 @@ export default function ScoutMascot() {
     y: 128,
     active: false,
     label: "Loan Saathi",
-    flip: false
+    flip: false,
+    phase: "idle"
   });
   const activeTarget = useRef(null);
-  const clearTimer = useRef(null);
+  const walkTimer = useRef(null);
+  const holdTimer = useRef(null);
 
   useEffect(() => {
     function activate(target) {
@@ -70,12 +72,22 @@ export default function ScoutMascot() {
 
       target.classList.add("scout-open");
       activeTarget.current = target;
-      window.clearTimeout(clearTimer.current);
+      window.clearTimeout(walkTimer.current);
+      window.clearTimeout(holdTimer.current);
+
       setState({
         ...position,
         active: true,
-        label: getLabel(target)
+        label: getLabel(target),
+        phase: "walking"
       });
+
+      walkTimer.current = window.setTimeout(() => {
+        setState((current) => ({ ...current, phase: "opening" }));
+        holdTimer.current = window.setTimeout(() => {
+          setState((current) => ({ ...current, phase: "holding" }));
+        }, 540);
+      }, 560);
     }
 
     function findTarget(event) {
@@ -84,31 +96,43 @@ export default function ScoutMascot() {
     }
 
     function soften() {
-      clearTimer.current = window.setTimeout(() => {
-        activeTarget.current?.classList.remove("scout-open");
-        activeTarget.current = null;
-        setState((current) => ({ ...current, active: false, label: "Loan Saathi" }));
-      }, 900);
+      window.clearTimeout(walkTimer.current);
+      window.clearTimeout(holdTimer.current);
+      activeTarget.current?.classList.remove("scout-open");
+      activeTarget.current = null;
+      setState((current) => ({ ...current, active: false, label: "Loan Saathi", phase: "idle" }));
     }
 
     document.addEventListener("pointerover", findTarget);
     document.addEventListener("focusin", findTarget);
     document.addEventListener("touchstart", findTarget, { passive: true });
+    document.addEventListener("click", findTarget, true);
     document.addEventListener("pointerout", soften);
 
     return () => {
-      window.clearTimeout(clearTimer.current);
+      window.clearTimeout(walkTimer.current);
+      window.clearTimeout(holdTimer.current);
       activeTarget.current?.classList.remove("scout-open");
       document.removeEventListener("pointerover", findTarget);
       document.removeEventListener("focusin", findTarget);
       document.removeEventListener("touchstart", findTarget);
+      document.removeEventListener("click", findTarget, true);
       document.removeEventListener("pointerout", soften);
     };
   }, []);
 
+  const phaseClass =
+    state.phase === "walking"
+      ? "walking"
+      : state.phase === "opening"
+        ? "opening"
+        : state.phase === "holding"
+          ? "holding"
+          : "";
+
   return (
     <div
-      className={`scout-wrap ${state.active ? "active" : ""} ${state.flip ? "flip" : ""}`}
+      className={`scout-wrap ${state.active ? "active" : ""} ${state.flip ? "flip" : ""} ${phaseClass}`}
       style={{ "--scout-x": `${state.x}px`, "--scout-y": `${state.y}px` }}
       aria-hidden="true"
     >
@@ -148,6 +172,11 @@ export default function ScoutMascot() {
           <path className="right-arm" d="M211 203c23 6 37 20 43 39" fill="none" stroke="#173b60" strokeWidth="16" strokeLinecap="round" />
           <circle cx="50" cy="249" r="13" fill="#c9855c" />
           <circle className="pull-hand" cx="255" cy="243" r="13" fill="#c9855c" />
+          <g className="hold-card">
+            <rect x="219" y="214" width="36" height="46" rx="7" fill="#fff8e8" stroke="#173b60" strokeWidth="3" />
+            <rect className="open-page" x="225" y="220" width="24" height="32" rx="4" fill="#fffef9" stroke="#f47c20" strokeWidth="2" />
+            <path d="M225 221l12 10 12-10" fill="none" stroke="#148b64" strokeWidth="2.3" strokeLinecap="round" />
+          </g>
 
           <rect x="207" y="214" width="42" height="52" rx="8" fill="#fff3df" stroke="#173b60" strokeWidth="5" />
           <path d="M217 230h19M217 243h16M217 256h21" stroke="#f47c20" strokeWidth="4" strokeLinecap="round" />
@@ -159,6 +188,9 @@ export default function ScoutMascot() {
           <path d="M138 142c10 9 23 9 33 0" fill="none" stroke="#7a3026" strokeWidth="5" strokeLinecap="round" />
           <path d="M149 125l-5 11h11" fill="none" stroke="#a9694b" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
           <path d="M151 101l5 8h-10Z" fill="#f47c20" />
+
+          <path d="M118 95c7-14 20-21 36-21 16 0 28 7 36 21-18 7-35 8-54 6-11-1-18-1-18-6Z" fill="#b23b2b" />
+          <path d="M124 94c8-7 17-10 28-10 10 0 18 2 24 8-11 7-22 10-34 10-10 0-18-3-18-8Z" fill="#ef5b4f" />
 
           <path d="M89 82c17-31 42-47 73-43 25 3 43 19 53 47-38 13-80 11-126-4Z" fill="url(#navyGradient)" />
           <path d="M84 85c37 14 84 17 137 3" fill="none" stroke="#f47c20" strokeWidth="10" strokeLinecap="round" />
