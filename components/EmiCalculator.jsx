@@ -15,6 +15,21 @@ export default function EmiCalculator() {
   const [rate, setRate] = useState(11.5);
   const [tenure, setTenure] = useState(48);
 
+  const handlePrincipalChange = (e) => {
+    const val = e.target.value;
+    setPrincipal(val === '' ? 0 : Number(val));
+  };
+
+  const handleRateChange = (e) => {
+    const val = e.target.value;
+    setRate(val === '' ? 0 : Number(val));
+  };
+
+  const handleTenureChange = (e) => {
+    const val = e.target.value;
+    setTenure(val === '' ? 1 : Math.max(1, Number(val)));
+  };
+
   const result = useMemo(() => {
     const emi = calculateEmi(principal, rate, tenure);
     const totalPayment = emi * tenure;
@@ -45,15 +60,15 @@ export default function EmiCalculator() {
       <div className="input-grid three">
         <label>
           Loan amount
-          <input value={principal} type="number" min="0" onChange={(e) => setPrincipal(Number(e.target.value))} />
+          <input value={principal || ''} type="number" min="0" onChange={handlePrincipalChange} placeholder="Enter loan amount" />
         </label>
         <label>
           Interest rate (% p.a.)
-          <input value={rate} type="number" min="0" step="0.1" onChange={(e) => setRate(Number(e.target.value))} />
+          <input value={rate || ''} type="number" min="0" step="0.1" onChange={handleRateChange} placeholder="Enter interest rate" />
         </label>
         <label>
           Tenure (months)
-          <input value={tenure} type="number" min="1" onChange={(e) => setTenure(Number(e.target.value))} />
+          <input value={tenure} type="number" min="1" onChange={handleTenureChange} placeholder="Enter tenure" />
         </label>
       </div>
       <div className="result-grid">

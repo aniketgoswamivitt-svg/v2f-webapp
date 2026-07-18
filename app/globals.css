@@ -552,6 +552,73 @@ p {
 .trust-card svg {
   color: var(--orange);
   margin-bottom: 14px;
+  font-size: 24px;
+}
+
+/* Colored icons for different card types */
+.feature-card:nth-child(1) svg {
+  color: #4da6ff;
+}
+
+.feature-card:nth-child(2) svg {
+  color: #00d99f;
+}
+
+.feature-card:nth-child(3) svg {
+  color: #ff8c42;
+}
+
+.trust-card:nth-child(1) svg {
+  color: #64b5f6;
+}
+
+.trust-card:nth-child(2) svg {
+  color: #81c784;
+}
+
+.trust-card:nth-child(3) svg {
+  color: #ffb74d;
+}
+
+/* Colored icons for home cards */
+.home-card-grid .ticket-icon svg {
+  color: #ffffff;
+}
+
+.home-card-grid .home-card:nth-child(1) .ticket-icon {
+  background: linear-gradient(135deg, #4da6ff 0%, #2e7dd4 100%);
+  box-shadow: 0 8px 20px rgba(77, 166, 255, 0.3);
+}
+
+.home-card-grid .home-card:nth-child(2) .ticket-icon {
+  background: linear-gradient(135deg, #00d99f 0%, #00a876 100%);
+  box-shadow: 0 8px 20px rgba(0, 217, 159, 0.3);
+}
+
+.home-card-grid .home-card:nth-child(3) .ticket-icon {
+  background: linear-gradient(135deg, #b366ff 0%, #8b4ddb 100%);
+  box-shadow: 0 8px 20px rgba(179, 102, 255, 0.3);
+}
+
+.home-card-grid .home-card:nth-child(4) .ticket-icon {
+  background: linear-gradient(135deg, #5eb3ff 0%, #3a8fe5 100%);
+  box-shadow: 0 8px 20px rgba(94, 179, 255, 0.3);
+}
+
+.home-card-grid .home-card:nth-child(5) .ticket-icon {
+  background: linear-gradient(135deg, #ffb366 0%, #e88d3d 100%);
+  box-shadow: 0 8px 20px rgba(255, 179, 102, 0.3);
+}
+
+.home-card-grid .home-card:nth-child(6) .ticket-icon {
+  background: linear-gradient(135deg, #ff9800 0%, #e68900 100%);
+  box-shadow: 0 8px 20px rgba(255, 152, 0, 0.3);
+}
+
+/* Calculator icons colors */
+.calc-title svg {
+  color: #ff6b35;
+  transition: color 300ms ease;
 }
 
 .stat-strip {

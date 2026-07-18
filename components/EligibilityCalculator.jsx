@@ -10,6 +10,16 @@ export default function EligibilityCalculator({ compact = false }) {
   const [salary, setSalary] = useState(75000);
   const [amount, setAmount] = useState(800000);
 
+  const handleSalaryChange = (e) => {
+    const val = e.target.value;
+    setSalary(val === '' ? 0 : Number(val));
+  };
+
+  const handleAmountChange = (e) => {
+    const val = e.target.value;
+    setAmount(val === '' ? 0 : Number(val));
+  };
+
   const result = useMemo(() => {
     const eligibleLakhs = Math.max(0, (salary * 0.7) / 2000);
     const eligibleLoan = eligibleLakhs * 100000;
@@ -41,11 +51,11 @@ export default function EligibilityCalculator({ compact = false }) {
         </label>
         <label>
           Monthly in-hand salary
-          <input value={salary} type="number" min="0" onChange={(e) => setSalary(Number(e.target.value))} />
+          <input value={salary || ''} type="number" min="0" onChange={handleSalaryChange} placeholder="Enter monthly salary" />
         </label>
         <label>
           Required loan amount
-          <input value={amount} type="number" min="0" onChange={(e) => setAmount(Number(e.target.value))} />
+          <input value={amount || ''} type="number" min="0" onChange={handleAmountChange} placeholder="Enter required amount" />
         </label>
       </div>
       <div className="result-grid">
