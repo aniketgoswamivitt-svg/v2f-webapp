@@ -17,7 +17,7 @@ export default function ContactPage() {
       />
       <div className="two-column">
         <div className="grid">
-          <article className="feature-card"><Phone size={24} /><h3>Phone</h3><p><a href={`tel:${contact.phone}`}>{contact.phone}</a></p></article>
+          <article className="feature-card"><Phone size={24} /><h3>Phone</h3><p><a href={`tel:${contact.phone}`}>{contact.phone}</a><br /><a href={`tel:${contact.phone2}`}>{contact.phone2}</a></p></article>
           <article className="feature-card"><Mail size={24} /><h3>Email</h3><p><a href={`mailto:${contact.email}`}>{contact.email}</a><br /><a href={`mailto:${contact.secondaryEmail}`}>{contact.secondaryEmail}</a></p></article>
         </div>
         <LeadForm title="Request a callback" />

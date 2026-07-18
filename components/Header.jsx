@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Phone, Sparkles, X } from "lucide-react";
+import { Calculator, Building2, HelpCircle, Home, Mail, Menu, Phone, PhoneIncoming, ShieldCheck, Sparkles, X } from "lucide-react";
 import { useState } from "react";
 import { contact, navItems } from "../data/site";
 
@@ -29,22 +29,40 @@ export default function Header() {
       </button>
 
       <nav className={open ? "nav open" : "nav"} aria-label="Primary navigation">
-        {navItems.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={pathname === item.href ? "active" : ""}
-            onClick={() => setOpen(false)}
-          >
-            {item.label}
-          </Link>
-        ))}
+        {navItems.map((item) => {
+          const icons = {
+            Home,
+            HelpCircle,
+            Calculator,
+            ShieldCheck,
+            Building2,
+            Mail,
+            PhoneIncoming
+          };
+          const Icon = icons[item.icon] ?? Sparkles;
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={pathname === item.href ? "active" : ""}
+              onClick={() => setOpen(false)}
+            >
+              <Icon size={14} />
+              {item.label}
+            </Link>
+          );
+        })}
       </nav>
 
       <div className="header-actions">
         <a className="ghost-action" href={`tel:${contact.phone}`}>
           <Phone size={17} />
           {contact.phone}
+        </a>
+        <a className="ghost-action" href={`tel:${contact.phone2}`}>
+          <Phone size={17} />
+          {contact.phone2}
         </a>
         <Link className="primary-action" href="/apply-now">
           <Sparkles size={17} />

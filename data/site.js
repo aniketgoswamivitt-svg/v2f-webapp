@@ -1,5 +1,6 @@
 export const contact = {
   phone: "8448540586",
+  phone2: "9354034587",
   email: "aniketgoswami@v2f.in",
   secondaryEmail: "nilesh.sharma@v2f.in",
   company: "Vitt Future Finance",
@@ -7,13 +8,13 @@ export const contact = {
 };
 
 export const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/compare-loans", label: "Compare Loans" },
-  { href: "/personal-loan", label: "Personal Loan" },
-  { href: "/emi-calculator", label: "EMI Calculator" },
-  { href: "/eligibility-calculator", label: "Eligibility" },
-  { href: "/partner-banks", label: "Partners" },
-  { href: "/contact", label: "Contact" }
+  { href: "/", label: "Home", icon: "Home" },
+  { href: "/faq", label: "FAQ", icon: "HelpCircle" },
+  { href: "/emi-calculator", label: "EMI Calculator", icon: "Calculator" },
+  { href: "/eligibility-calculator", label: "Eligibility", icon: "ShieldCheck" },
+  { href: "/partner-banks", label: "Banks", icon: "Building2" },
+  { href: "/contact", label: "Contact", icon: "Mail" },
+  { href: "/callback", label: "Callback", icon: "PhoneIncoming" }
 ];
 
 export const loanTypes = [
@@ -87,12 +88,16 @@ export const faqs = [
     answer: "V2F helps compare and process loan offers. Final approval depends on the lender's policy, credit score, employer profile, age and banking history."
   },
   {
-    question: "Which loan category is the main focus?",
-    answer: "The primary focus is personal loans, with support for business loans, home loans, LAP, balance transfer, top-up and overdraft where available."
+    question: "How do I request a callback?",
+    answer: "Use the callback tab or contact page to choose your preferred timing and a V2F expert will call you back."
   },
   {
-    question: "Are lender policies hardcoded?",
-    answer: "No. Policies should remain configurable because bank and NBFC rules change frequently."
+    question: "What details should I share for eligibility?",
+    answer: "Provide your company name, location, mobile number, monthly salary and loan amount so we can estimate lender fit more accurately."
+  },
+  {
+    question: "Which banks are available on V2F?",
+    answer: "V2F compares offers from leading banks and NBFCs, including HDFC, ICICI, Axis, Kotak, Bajaj Finance and more."
   }
 ];
 

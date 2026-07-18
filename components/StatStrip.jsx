@@ -3,7 +3,7 @@ export default function StatStrip() {
     <section className="stat-strip" aria-label="V2F service highlights">
       <div>
         <strong>16+</strong>
-        <span>bank and NBFC partners</span>
+        <span>bank partners</span>
       </div>
       <div>
         <strong>70%</strong>

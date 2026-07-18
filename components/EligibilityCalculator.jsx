@@ -4,6 +4,9 @@ import { useMemo, useState } from "react";
 import { Calculator, CheckCircle2 } from "lucide-react";
 
 export default function EligibilityCalculator({ compact = false }) {
+  const [company, setCompany] = useState("");
+  const [location, setLocation] = useState("");
+  const [mobile, setMobile] = useState("");
   const [salary, setSalary] = useState(75000);
   const [amount, setAmount] = useState(800000);
 
@@ -24,6 +27,18 @@ export default function EligibilityCalculator({ compact = false }) {
         </div>
       </div>
       <div className="input-grid">
+        <label>
+          Company name
+          <input value={company} placeholder="Your employer or business" onChange={(e) => setCompany(e.target.value)} />
+        </label>
+        <label>
+          Location
+          <input value={location} placeholder="City or state" onChange={(e) => setLocation(e.target.value)} />
+        </label>
+        <label>
+          Mobile number
+          <input value={mobile} type="tel" inputMode="tel" placeholder="10 digit mobile" onChange={(e) => setMobile(e.target.value)} />
+        </label>
         <label>
           Monthly in-hand salary
           <input value={salary} type="number" min="0" onChange={(e) => setSalary(Number(e.target.value))} />

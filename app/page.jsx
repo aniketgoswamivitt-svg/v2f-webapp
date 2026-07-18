@@ -1,9 +1,18 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Building2, FileCheck2, Landmark, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, BadgeCheck, Building2, Calculator, FileCheck2, Landmark, ShieldCheck, Sparkles } from "lucide-react";
 import EligibilityCalculator from "../components/EligibilityCalculator";
 import SectionIntro from "../components/SectionIntro";
 import StatStrip from "../components/StatStrip";
-import { comparisonOffers, faqs, features, partners, trustItems } from "../data/site";
+import { faqs, features, partners, trustItems } from "../data/site";
+
+const homeCards = [
+  { title: "FAQ", body: "Find answers to common questions", icon: Sparkles, href: "/faq" },
+  { title: "EMI Calculator", body: "Calculate EMI instantly", icon: Calculator, href: "/emi-calculator" },
+  { title: "Eligibility", body: "Check loan eligibility", icon: Building2, href: "/eligibility-calculator" },
+  { title: "Banks", body: "Explore our lender partners", icon: Landmark, href: "/partner-banks" },
+  { title: "Contact", body: "Talk to the V2F team", icon: BadgeCheck, href: "/contact" },
+  { title: "Callback", body: "Request a callback slot", icon: Sparkles, href: "/callback" }
+];
 
 export default function HomePage() {
   const featureIcons = [Sparkles, FileCheck2, BadgeCheck];
@@ -22,22 +31,27 @@ export default function HomePage() {
             <Link className="primary-action" href="/apply-now">
               Check My Offer <ArrowRight size={18} />
             </Link>
-            <Link className="ghost-action" href="/compare-loans">
-              Compare Lenders
+            <Link className="ghost-action" href="/faq">
+              FAQ
             </Link>
           </div>
         </div>
-        <div className="hero-panel" aria-label="Loan offer preview">
-          {comparisonOffers.map((offer) => (
-            <div className="offer-ticket" key={offer.lender}>
-              <span className="ticket-icon"><Landmark size={22} /></span>
-              <div>
-                <strong>{offer.lender}</strong>
-                <span>{offer.fit}</span>
-              </div>
-              <span className="rate-pill">{offer.rate}</span>
-            </div>
-          ))}
+        <div className="hero-panel" aria-label="Quick action cards">
+          <div className="grid three home-card-grid">
+            {homeCards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <Link key={card.title} href={card.href} className="offer-ticket home-card">
+                  <span className="ticket-icon"><Icon size={22} /></span>
+                  <div>
+                    <strong>{card.title}</strong>
+                    <span>{card.body}</span>
+                  </div>
+                  <span className="rate-pill">Explore</span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 

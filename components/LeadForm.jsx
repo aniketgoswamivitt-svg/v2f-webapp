@@ -3,7 +3,7 @@
 import { Send } from "lucide-react";
 import { useState } from "react";
 
-export default function LeadForm({ title = "Start your application" }) {
+export default function LeadForm({ title = "Start your application", showTiming = false }) {
   const [submitted, setSubmitted] = useState(false);
 
   if (submitted) {
@@ -21,10 +21,22 @@ export default function LeadForm({ title = "Start your application" }) {
       <div className="input-grid">
         <label>Name<input required placeholder="Your name" /></label>
         <label>Mobile<input required placeholder="10 digit mobile" inputMode="tel" /></label>
-        <label>City / Location<input required placeholder="City" /></label>
-        <label>Company name<input placeholder="Employer" /></label>
+        <label>Company name<input required placeholder="Employer or company" /></label>
+        <label>Location<input required placeholder="City or state" /></label>
         <label>Monthly salary<input required type="number" placeholder="In-hand salary" /></label>
         <label>Required amount<input required type="number" placeholder="Loan amount" /></label>
+        {showTiming && (
+          <label>
+            Preferred callback timing
+            <select required>
+              <option value="">Choose a time</option>
+              <option>9:00 AM - 11:00 AM</option>
+              <option>11:00 AM - 1:00 PM</option>
+              <option>2:00 PM - 4:00 PM</option>
+              <option>4:00 PM - 6:00 PM</option>
+            </select>
+          </label>
+        )}
       </div>
       <label className="consent">
         <input required type="checkbox" />
