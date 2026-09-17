@@ -1,7 +1,6 @@
 import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import ScoutMascot from "../components/ScoutMascot";
 
 export const metadata = {
   title: "V2F Future Finance | Loan Comparison and Eligibility",
@@ -16,7 +15,6 @@ export default function RootLayout({ children }) {
         <Header />
         <main>{children}</main>
         <Footer />
-        <ScoutMascot />
       </body>
     </html>
   );

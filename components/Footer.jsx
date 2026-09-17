@@ -1,31 +1,42 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { contact, loanTypes } from "../data/site";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { contact, loanTypes, navItems } from "../data/site";
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-grid">
         <div>
-          <div className="footer-brand">V2F</div>
+          <Link href="/" className="footer-brand" aria-label="V2F home">
+            <span className="brand-mark">V2F</span>
+            <span>
+              <strong>{contact.brand}</strong>
+              <small>Vitt Future Finance</small>
+            </span>
+          </Link>
           <p>
-            Vitt Future Finance helps customers compare lender offers and move
-            toward the best-fit approval path.
+            Compare lender routes, calculate affordability and request expert
+            guidance before submitting a loan application.
           </p>
+          <Link className="footer-cta" href="/apply-now">
+            Start comparison <ArrowRight size={16} />
+          </Link>
         </div>
         <div>
           <h3>Loans</h3>
-          {loanTypes.slice(0, 5).map((loan) => (
+          {loanTypes.slice(0, 6).map((loan) => (
             <span className="footer-link" key={loan}>
               {loan}
             </span>
           ))}
         </div>
         <div>
-          <h3>Company</h3>
-          <Link href="/about">About</Link>
-          <Link href="/partner-banks">Partner Banks</Link>
-          <Link href="/blog">Blog</Link>
+          <h3>Explore</h3>
+          {navItems.slice(1).map((item) => (
+            <Link key={item.href} href={item.href}>
+              {item.label}
+            </Link>
+          ))}
           <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/terms">Terms</Link>
         </div>
@@ -38,7 +49,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 Vitt Future Finance.</span>
+        <span>&copy; 2026 Vitt Future Finance.</span>
         <span>Final approval depends on lender policy and credit assessment.</span>
       </div>
     </footer>

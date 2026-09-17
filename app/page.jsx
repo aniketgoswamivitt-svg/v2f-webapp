@@ -1,57 +1,111 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Building2, Calculator, FileCheck2, Landmark, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeIndianRupee,
+  BarChart3,
+  BriefcaseBusiness,
+  Calculator,
+  CheckCircle2,
+  CreditCard,
+  FileCheck2,
+  House,
+  Landmark,
+  Repeat2,
+  ShieldCheck,
+  TimerReset
+} from "lucide-react";
 import EligibilityCalculator from "../components/EligibilityCalculator";
 import SectionIntro from "../components/SectionIntro";
 import StatStrip from "../components/StatStrip";
-import { faqs, features, partners, trustItems } from "../data/site";
+import {
+  faqs,
+  features,
+  lenderLogos,
+  productTiles,
+  testimonials,
+  trustItems
+} from "../data/site";
 
-const homeCards = [
-  { title: "FAQ", body: "Find answers to common questions", icon: Sparkles, href: "/faq" },
-  { title: "EMI Calculator", body: "Calculate EMI instantly", icon: Calculator, href: "/emi-calculator" },
-  { title: "Eligibility", body: "Check loan eligibility", icon: Building2, href: "/eligibility-calculator" },
-  { title: "Banks", body: "Explore our lender partners", icon: Landmark, href: "/partner-banks" },
-  { title: "Contact", body: "Talk to the V2F team", icon: BadgeCheck, href: "/contact" },
-  { title: "Callback", body: "Request a callback slot", icon: Sparkles, href: "/callback" }
-];
+const iconMap = {
+  BadgeIndianRupee,
+  BriefcaseBusiness,
+  Calculator,
+  CreditCard,
+  House,
+  Landmark,
+  Repeat2,
+  ShieldCheck
+};
 
 export default function HomePage() {
-  const featureIcons = [Sparkles, FileCheck2, BadgeCheck];
-
   return (
     <>
-      <section className="hero">
+      <section className="hero marketplace-hero">
         <div className="hero-copy">
-          <span className="eyebrow"><Sparkles size={15} /> Loan DSA comparison platform</span>
-          <h1>V2F Future Finance</h1>
+          <span className="eyebrow"><Landmark size={15} /> Loan comparison platform</span>
+          <h1>India's trusted platform for loans, cards and financial decisions</h1>
           <p>
-            Compare personal loan offers, estimate eligibility and move toward a
-            best-fit approval path across leading banks and NBFCs.
+            V2F Future Finance helps customers compare lender routes, estimate
+            eligibility, plan EMI and connect with a loan expert before applying.
           </p>
+          <div className="hero-benefits">
+            <span><CheckCircle2 size={18} /> One stop financial solutions</span>
+            <span><TimerReset size={18} /> Quick, guided and hassle free</span>
+          </div>
           <div className="hero-actions">
             <Link className="primary-action" href="/apply-now">
               Check My Offer <ArrowRight size={18} />
             </Link>
-            <Link className="ghost-action" href="/faq">
-              FAQ
+            <Link className="outline-action" href="/compare-loans">
+              Compare Loans
             </Link>
           </div>
         </div>
-        <div className="hero-panel" aria-label="Quick action cards">
-          <div className="grid three home-card-grid">
-            {homeCards.map((card) => {
-              const Icon = card.icon;
-              return (
-                <Link key={card.title} href={card.href} className="offer-ticket home-card">
-                  <span className="ticket-icon"><Icon size={22} /></span>
+
+        <div className="offer-visual" aria-label="Lender comparison preview">
+          <div className="offer-preview">
+            <div className="offer-preview-header">
+              <span>Popular lender routes</span>
+              <strong>9.99% onward</strong>
+            </div>
+            <div className="offer-bank-list">
+              {lenderLogos.slice(0, 4).map((lender) => (
+                <div className="offer-bank-row" key={lender.name}>
+                  <span className="lender-mark compact" style={{ "--brand": lender.color, "--accent": lender.accent }}>
+                    {lender.mark}
+                  </span>
                   <div>
-                    <strong>{card.title}</strong>
-                    <span>{card.body}</span>
+                    <strong>{lender.name}</strong>
+                    <span>Personal loan route available</span>
                   </div>
-                  <span className="rate-pill">Explore</span>
-                </Link>
-              );
-            })}
+                  <Link href="/apply-now">Apply</Link>
+                </div>
+              ))}
+            </div>
+            <div className="offer-preview-footer">
+              <span>Compare rate, tenure, fees and fit before applying.</span>
+              <Link href="/compare-loans">Compare offers <ArrowRight size={16} /></Link>
+            </div>
           </div>
+        </div>
+      </section>
+
+      <section className="product-section">
+        <div className="section-heading-row">
+          <h2>Loans and Cards</h2>
+          <Link href="/compare-loans">View all <ArrowRight size={16} /></Link>
+        </div>
+        <div className="product-grid">
+          {productTiles.map((item) => {
+            const Icon = iconMap[item.icon] ?? BadgeIndianRupee;
+            return (
+              <Link key={item.title} href={item.href} className={`product-tile tone-${item.tone}`}>
+                <span className="offer-ribbon">{item.badge}</span>
+                <span className="product-icon"><Icon size={31} /></span>
+                <strong>{item.title}</strong>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -61,8 +115,8 @@ export default function HomePage() {
         <div className="two-column">
           <SectionIntro
             eyebrow="Instant pre-check"
-            title="Know your loan comfort before applying"
-            body="The eligibility estimate now uses the updated V2F rule: monthly salary x 70% divided by 2000, shown as estimated loan eligibility in lakhs."
+            title="Know your comfort before applying"
+            body="Estimate loan capacity using monthly income and existing obligations, then send the same details to the V2F team for lender matching."
           />
           <EligibilityCalculator compact />
         </div>
@@ -70,14 +124,33 @@ export default function HomePage() {
 
       <section className="section soft">
         <SectionIntro
-          eyebrow="Service features"
-          title="Built around the real loan journey"
-          body="V2F can combine comparison, guided documentation, lender-fit recommendations and human callback support."
+          eyebrow="Partner coverage"
+          title="Recognizable lenders in one comparison universe"
+          body="V2F can keep bank policy rules configurable while customers see familiar names and clear next steps."
           align="center"
         />
+        <div className="logo-grid">
+          {lenderLogos.map((lender) => (
+            <article className="lender-logo-card" key={lender.name}>
+              <span className="lender-mark" style={{ "--brand": lender.color, "--accent": lender.accent }}>
+                {lender.mark}
+              </span>
+              <strong>{lender.name}</strong>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <SectionIntro
+          eyebrow="Platform features"
+          title="Built around the real loan journey"
+          body="V2F brings lender recommendation, eligibility guidance, document checklist, WhatsApp handoff, CRM visibility and call booking into one flow."
+        />
         <div className="grid three">
-          {features.map((feature, index) => {
-            const Icon = featureIcons[index % featureIcons.length];
+          {features.slice(0, 6).map((feature, index) => {
+            const icons = [Landmark, BarChart3, FileCheck2, TimerReset, ShieldCheck, BadgeIndianRupee];
+            const Icon = icons[index];
             return (
               <article className="feature-card" key={feature.title}>
                 <Icon size={24} />
@@ -89,39 +162,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section trust-band">
         <SectionIntro
-          eyebrow="Partner coverage"
-          title="Compare leading banks and NBFCs"
-          body="The product brief names major lending partners and asks lender rules to remain configurable as policies change."
+          eyebrow="Trust"
+          title="Consent-first, transparent and secure"
+          body="Clear comparison messaging, consent capture and secure lead handling keep the experience professional from first click to callback."
         />
-        <div className="partner-cloud">
-          {partners.map((partner) => <span key={partner}>{partner}</span>)}
+        <div className="trust-list">
+          {trustItems.map((item) => (
+            <span key={item}><ShieldCheck size={18} /> {item}</span>
+          ))}
         </div>
       </section>
 
-      <section className="section dark">
+      <section className="section soft">
         <SectionIntro
-          eyebrow="Trust"
-          title="A secure, consent-first application experience"
-          body="The site is structured for transparent comparison, secure lead storage, OTP-ready verification and clear customer consent."
+          eyebrow="Customer voice"
+          title="Professional support without guesswork"
+          align="center"
         />
         <div className="grid three">
-          {trustItems.map((item) => (
-            <div className="trust-card" key={item}>
-              <ShieldCheck size={23} />
-              <h3>{item}</h3>
-            </div>
+          {testimonials.map((item) => (
+            <article className="testimonial-card" key={item.name}>
+              <p>"{item.quote}"</p>
+              <strong>{item.name}</strong>
+              <span>{item.meta}</span>
+            </article>
           ))}
         </div>
       </section>
 
       <section className="section">
         <SectionIntro eyebrow="FAQ" title="Common loan questions" />
-        <div className="grid three">
+        <div className="grid two">
           {faqs.map((faq) => (
-            <article className="feature-card" key={faq.question}>
-              <Building2 size={23} />
+            <article className="faq-card" key={faq.question}>
               <h3>{faq.question}</h3>
               <p>{faq.answer}</p>
             </article>

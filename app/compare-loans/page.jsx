@@ -18,6 +18,7 @@ export default function CompareLoansPage() {
       <div className="compare-table">
         {comparisonOffers.map((offer) => (
           <div className="compare-row" key={offer.lender}>
+            <div className="compare-logo">{offer.logo}</div>
             <div><span>Route</span><strong>{offer.lender}</strong></div>
             <div><span>Rate</span><strong>{offer.rate}</strong></div>
             <div><span>Tenure</span><strong>{offer.tenure}</strong></div>

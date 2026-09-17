@@ -24,6 +24,7 @@ export default function LeadForm({ title = "Start your application", showTiming 
         <label>Company name<input required placeholder="Employer or company" /></label>
         <label>Location<input required placeholder="City or state" /></label>
         <label>Monthly salary<input required type="number" placeholder="In-hand salary" /></label>
+        <label>Existing EMIs<input type="number" placeholder="Monthly obligations" /></label>
         <label>Required amount<input required type="number" placeholder="Loan amount" /></label>
         {showTiming && (
           <label>

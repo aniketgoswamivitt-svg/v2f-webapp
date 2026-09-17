@@ -12,7 +12,7 @@ export default function EligibilityPage() {
       <SectionIntro
         eyebrow="Eligibility"
         title="Estimate approval capacity"
-        body="Enter monthly salary and required amount to estimate eligibility using the V2F rule: salary x 70% divided by 2000."
+        body="Enter income, existing EMIs and required amount to estimate capacity before a V2F expert maps lender fit."
       />
       <div className="two-column">
         <EligibilityCalculator />

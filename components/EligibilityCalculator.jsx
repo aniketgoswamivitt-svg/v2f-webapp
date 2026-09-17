@@ -4,10 +4,12 @@ import { useMemo, useState } from "react";
 import { Calculator, CheckCircle2 } from "lucide-react";
 
 export default function EligibilityCalculator({ compact = false }) {
+  const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [location, setLocation] = useState("");
   const [mobile, setMobile] = useState("");
   const [salary, setSalary] = useState(75000);
+  const [existingEmis, setExistingEmis] = useState(12000);
   const [amount, setAmount] = useState(800000);
 
   const handleSalaryChange = (e) => {
@@ -20,12 +22,18 @@ export default function EligibilityCalculator({ compact = false }) {
     setAmount(val === '' ? 0 : Number(val));
   };
 
+  const handleExistingEmisChange = (e) => {
+    const val = e.target.value;
+    setExistingEmis(val === '' ? 0 : Number(val));
+  };
+
   const result = useMemo(() => {
-    const eligibleLakhs = Math.max(0, (salary * 0.7) / 2000);
-    const eligibleLoan = eligibleLakhs * 100000;
+    const availableEmiCapacity = Math.max(0, salary * 0.7 - existingEmis);
+    const eligibleLoan = availableEmiCapacity * 1800;
+    const eligibleLakhs = eligibleLoan / 100000;
     const fitScore = amount ? Math.min(100, Math.round((eligibleLoan / amount) * 100)) : 0;
-    return { eligibleLakhs, eligibleLoan, fitScore };
-  }, [salary, amount]);
+    return { availableEmiCapacity, eligibleLakhs, eligibleLoan, fitScore };
+  }, [salary, existingEmis, amount]);
 
   return (
     <div className={compact ? "calc-card compact" : "calc-card"}>
@@ -33,10 +41,14 @@ export default function EligibilityCalculator({ compact = false }) {
         <Calculator size={22} />
         <div>
           <h2>Instant Eligibility</h2>
-          <p>Estimate using V2F's briefed approximation.</p>
+          <p>Estimate using income, active EMI obligations and requested amount.</p>
         </div>
       </div>
       <div className="input-grid">
+        <label>
+          Name
+          <input value={name} placeholder="Your full name" onChange={(e) => setName(e.target.value)} />
+        </label>
         <label>
           Company name
           <input value={company} placeholder="Your employer or business" onChange={(e) => setCompany(e.target.value)} />
@@ -54,14 +66,18 @@ export default function EligibilityCalculator({ compact = false }) {
           <input value={salary || ''} type="number" min="0" onChange={handleSalaryChange} placeholder="Enter monthly salary" />
         </label>
         <label>
+          Existing monthly EMIs
+          <input value={existingEmis || ''} type="number" min="0" onChange={handleExistingEmisChange} placeholder="Current EMI obligations" />
+        </label>
+        <label>
           Required loan amount
           <input value={amount || ''} type="number" min="0" onChange={handleAmountChange} placeholder="Enter required amount" />
         </label>
       </div>
       <div className="result-grid">
         <div>
-          <span>Formula result</span>
-          <strong>{result.eligibleLakhs.toFixed(2)} L</strong>
+          <span>Available EMI capacity</span>
+          <strong>Rs. {Math.round(result.availableEmiCapacity).toLocaleString("en-IN")}</strong>
         </div>
         <div>
           <span>Estimated eligible loan</span>
@@ -74,7 +90,7 @@ export default function EligibilityCalculator({ compact = false }) {
       </div>
       <p className="disclaimer">
         <CheckCircle2 size={16} />
-        Formula used: monthly salary x 70% / 2000. Final eligibility depends on lender policy, credit score, employer profile, age and banking history.
+        Formula used: available EMI capacity = 70% of in-hand salary minus existing EMIs; estimated loan = available EMI capacity x 1800. Final eligibility depends on lender policy, credit score, employer profile, age and banking history.
       </p>
     </div>
   );
