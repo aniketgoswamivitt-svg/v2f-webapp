@@ -17,7 +17,10 @@ export default function LeadForm({ title = "Start your application", showTiming 
 
   return (
     <form className="form-card" onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }}>
-      <h2>{title}</h2>
+      <div className="form-title">
+        <span className="tool-icon form"><Send size={20} /></span>
+        <h2>{title}</h2>
+      </div>
       <div className="input-grid">
         <label>Name<input required placeholder="Your name" /></label>
         <label>Mobile<input required placeholder="10 digit mobile" inputMode="tel" /></label>

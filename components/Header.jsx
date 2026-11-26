@@ -7,11 +7,11 @@ import {
   BookOpen,
   Building2,
   Calculator,
-  CalendarClock,
   Home,
   Landmark,
   Mail,
   Menu,
+  MessageCircle,
   Phone,
   ShieldCheck,
   SlidersHorizontal,
@@ -29,8 +29,8 @@ export default function Header() {
       <div className="utility-bar">
         <span>India-wide loan comparison and DSA assistance</span>
         <div>
-          <a href={`tel:${contact.phone}`}><Phone size={15} /> Talk to Expert</a>
-          <Link href="/callback"><CalendarClock size={15} /> Request Callback</Link>
+          <a href={`tel:${contact.phone}`}><span className="utility-icon call"><Phone size={15} /></span> Talk to Expert</a>
+          <Link href="/callback"><span className="utility-icon message"><MessageCircle size={15} /></span> Request Callback</Link>
         </div>
       </div>
 
@@ -72,7 +72,7 @@ export default function Header() {
                 className={pathname === item.href ? "active" : ""}
                 onClick={() => setOpen(false)}
               >
-                <Icon size={15} />
+                <span className="nav-icon"><Icon size={15} /></span>
                 {item.label}
               </Link>
             );
@@ -84,7 +84,7 @@ export default function Header() {
             Sign In
           </Link>
           <Link className="primary-action" href="/apply-now">
-            <BadgeIndianRupee size={17} />
+            <span className="button-icon"><BadgeIndianRupee size={17} /></span>
             Apply Now
           </Link>
         </div>

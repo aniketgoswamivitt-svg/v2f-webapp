@@ -38,7 +38,7 @@ export default function EligibilityCalculator({ compact = false }) {
   return (
     <div className={compact ? "calc-card compact" : "calc-card"}>
       <div className="calc-title">
-        <Calculator size={22} />
+        <span className="tool-icon eligibility"><Calculator size={22} /></span>
         <div>
           <h2>Instant Eligibility</h2>
           <p>Estimate using income, active EMI obligations and requested amount.</p>

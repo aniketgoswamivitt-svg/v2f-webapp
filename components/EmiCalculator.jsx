@@ -13,7 +13,7 @@ function calculateEmi(principal, annualRate, months) {
 export default function EmiCalculator() {
   const [principal, setPrincipal] = useState(800000);
   const [rate, setRate] = useState(11.5);
-  const [tenure, setTenure] = useState(48);
+  const [tenure, setTenure] = useState("0");
 
   const handlePrincipalChange = (e) => {
     const val = e.target.value;
@@ -27,18 +27,21 @@ export default function EmiCalculator() {
 
   const handleTenureChange = (e) => {
     const val = e.target.value;
-    setTenure(val === '' ? 1 : Math.max(1, Number(val)));
+    if (val === "" || Number(val) >= 0) {
+      setTenure(val);
+    }
   };
 
   const result = useMemo(() => {
-    const emi = calculateEmi(principal, rate, tenure);
-    const totalPayment = emi * tenure;
+    const tenureMonths = Number(tenure) || 0;
+    const emi = calculateEmi(principal, rate, tenureMonths);
+    const totalPayment = emi * tenureMonths;
     const totalInterest = totalPayment - principal;
     const rows = [];
     let balance = principal;
     const monthlyRate = rate / 12 / 100;
 
-    for (let month = 1; month <= Math.min(tenure, 12); month += 1) {
+    for (let month = 1; month <= Math.min(tenureMonths, 12); month += 1) {
       const interest = balance * monthlyRate;
       const principalPaid = Math.max(0, emi - interest);
       balance = Math.max(0, balance - principalPaid);
@@ -51,7 +54,7 @@ export default function EmiCalculator() {
   return (
     <div className="calc-card wide">
       <div className="calc-title">
-        <IndianRupee size={22} />
+        <span className="tool-icon emi"><IndianRupee size={22} /></span>
         <div>
           <h2>EMI Calculator</h2>
           <p>Model EMI, total interest and the first year schedule.</p>
@@ -68,7 +71,7 @@ export default function EmiCalculator() {
         </label>
         <label>
           Tenure (months)
-          <input value={tenure} type="number" min="1" onChange={handleTenureChange} placeholder="Enter tenure" />
+          <input value={tenure} type="number" min="0" onChange={handleTenureChange} placeholder="Enter tenure" />
         </label>
       </div>
       <div className="result-grid">

@@ -15,6 +15,7 @@ import {
   TimerReset
 } from "lucide-react";
 import EligibilityCalculator from "../components/EligibilityCalculator";
+import BankLogo from "../components/BankLogo";
 import SectionIntro from "../components/SectionIntro";
 import StatStrip from "../components/StatStrip";
 import {
@@ -42,15 +43,17 @@ export default function HomePage() {
     <>
       <section className="hero marketplace-hero">
         <div className="hero-copy">
-          <span className="eyebrow"><Landmark size={15} /> Loan comparison platform</span>
-          <h1>India's trusted platform for loans, cards and financial decisions</h1>
+          <h1>
+            Find the right loan for
+            <span>your next step.</span>
+          </h1>
           <p>
-            V2F Future Finance helps customers compare lender routes, estimate
-            eligibility, plan EMI and connect with a loan expert before applying.
+            Compare personal loan offers from leading banks and NBFCs, understand
+            your EMI and apply through a guided V2F process.
           </p>
           <div className="hero-benefits">
-            <span><CheckCircle2 size={18} /> One stop financial solutions</span>
-            <span><TimerReset size={18} /> Quick, guided and hassle free</span>
+            <span><CheckCircle2 size={18} /> Compare multiple lenders</span>
+            <span><TimerReset size={18} /> Clear, guided application</span>
           </div>
           <div className="hero-actions">
             <Link className="primary-action" href="/apply-now">
@@ -65,18 +68,19 @@ export default function HomePage() {
         <div className="offer-visual" aria-label="Lender comparison preview">
           <div className="offer-preview">
             <div className="offer-preview-header">
-              <span>Popular lender routes</span>
-              <strong>9.99% onward</strong>
+              <div>
+                <span>Personal loan marketplace</span>
+                <strong>Offers from leading lenders</strong>
+              </div>
+              <em>Rates from 9.99% p.a.</em>
             </div>
             <div className="offer-bank-list">
               {lenderLogos.slice(0, 4).map((lender) => (
                 <div className="offer-bank-row" key={lender.name}>
-                  <span className="lender-mark compact" style={{ "--brand": lender.color, "--accent": lender.accent }}>
-                    {lender.mark}
-                  </span>
+                  <BankLogo lender={lender} compact />
                   <div>
                     <strong>{lender.name}</strong>
-                    <span>Personal loan route available</span>
+                    <span>Personal loan offers</span>
                   </div>
                   <Link href="/apply-now">Apply</Link>
                 </div>
@@ -100,9 +104,9 @@ export default function HomePage() {
             const Icon = iconMap[item.icon] ?? BadgeIndianRupee;
             return (
               <Link key={item.title} href={item.href} className={`product-tile tone-${item.tone}`}>
-                <span className="offer-ribbon">{item.badge}</span>
                 <span className="product-icon"><Icon size={31} /></span>
                 <strong>{item.title}</strong>
+                <small>{item.badge}</small>
               </Link>
             );
           })}
@@ -131,11 +135,8 @@ export default function HomePage() {
         />
         <div className="logo-grid">
           {lenderLogos.map((lender) => (
-            <article className="lender-logo-card" key={lender.name}>
-              <span className="lender-mark" style={{ "--brand": lender.color, "--accent": lender.accent }}>
-                {lender.mark}
-              </span>
-              <strong>{lender.name}</strong>
+            <article className="lender-logo-card" style={{ "--bank-accent": lender.accent }} key={lender.name}>
+              <BankLogo lender={lender} />
             </article>
           ))}
         </div>

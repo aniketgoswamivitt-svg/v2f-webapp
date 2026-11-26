@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, SlidersHorizontal } from "lucide-react";
+import BankLogo from "../../components/BankLogo";
 import SectionIntro from "../../components/SectionIntro";
-import { comparisonOffers, loanTypes } from "../../data/site";
+import { comparisonOffers, lenderLogos, loanTypes } from "../../data/site";
 
 export const metadata = {
   title: "Compare Loans | V2F Future Finance"
@@ -16,15 +17,18 @@ export default function CompareLoansPage() {
         body="Use rate, tenure and profile fit as starting signals. Final offers depend on lender checks and policy rules."
       />
       <div className="compare-table">
-        {comparisonOffers.map((offer) => (
+        {comparisonOffers.map((offer) => {
+          const lender = lenderLogos.find((item) => item.mark === offer.logo);
+          return (
           <div className="compare-row" key={offer.lender}>
-            <div className="compare-logo">{offer.logo}</div>
+            <div className="compare-logo">{lender && <BankLogo lender={lender} compact />}</div>
             <div><span>Route</span><strong>{offer.lender}</strong></div>
             <div><span>Rate</span><strong>{offer.rate}</strong></div>
             <div><span>Tenure</span><strong>{offer.tenure}</strong></div>
             <div><span>Best fit</span><strong>{offer.fit}</strong></div>
           </div>
-        ))}
+          );
+        })}
       </div>
       <div className="section-intro" style={{ marginTop: 34 }}>
         <h2>Supported products</h2>

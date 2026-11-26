@@ -1,4 +1,5 @@
 import SectionIntro from "../../components/SectionIntro";
+import BankLogo from "../../components/BankLogo";
 import { lenderLogos } from "../../data/site";
 
 export const metadata = {
@@ -16,11 +17,8 @@ export default function PartnerBanksPage() {
       />
       <div className="logo-grid">
         {lenderLogos.map((lender) => (
-          <article className="lender-logo-card" key={lender.name}>
-            <span className="lender-mark" style={{ "--brand": lender.color, "--accent": lender.accent }}>
-              {lender.mark}
-            </span>
-            <strong>{lender.name}</strong>
+          <article className="lender-logo-card" style={{ "--bank-accent": lender.accent }} key={lender.name}>
+            <BankLogo lender={lender} />
           </article>
         ))}
       </div>

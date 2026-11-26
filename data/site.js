@@ -107,18 +107,18 @@ export const partners = [
 ];
 
 export const lenderLogos = [
-  { name: "HDFC Bank", mark: "HDFC", color: "#004c8f", accent: "#ed232a" },
-  { name: "ICICI Bank", mark: "ICICI", color: "#a44a18", accent: "#f58220" },
-  { name: "Axis Bank", mark: "AXIS", color: "#8a1538", accent: "#d71920" },
-  { name: "Kotak Mahindra Bank", mark: "KOTAK", color: "#003b7a", accent: "#ed1c24" },
-  { name: "IndusInd Bank", mark: "INDUS", color: "#7a1f1f", accent: "#c49a2c" },
-  { name: "IDFC FIRST Bank", mark: "IDFC", color: "#9d1d27", accent: "#5d1d1f" },
-  { name: "Bajaj Finance", mark: "BAJAJ", color: "#005bab", accent: "#00a0df" },
-  { name: "Tata Capital", mark: "TATA", color: "#0a55a3", accent: "#00a9e0" },
-  { name: "InCred", mark: "InCred", color: "#143d8d", accent: "#20c997" },
-  { name: "Poonawalla Fincorp", mark: "PF", color: "#23395d", accent: "#f6b73c" },
-  { name: "Aditya Birla Finance", mark: "ABFL", color: "#8a1538", accent: "#f58220" },
-  { name: "Cholamandalam", mark: "CHOLA", color: "#73451b", accent: "#ffb000" }
+  { name: "HDFC Bank", mark: "HDFC", logo: "/bank-logos/hdfc.webp", logoClass: "logo-square", accent: "#004c8f" },
+  { name: "ICICI Bank", mark: "ICICI", logo: "/bank-logos/icici.png", logoClass: "logo-square logo-icici", accent: "#d84b25" },
+  { name: "Axis Finance", mark: "AXIS", logo: "/bank-logos/axis-finance.jpg", logoClass: "logo-square", accent: "#a20e4c" },
+  { name: "Kotak Mahindra Bank", mark: "KOTAK", logo: "/bank-logos/kotak.jpg", logoClass: "logo-square logo-kotak", accent: "#ed1c24" },
+  { name: "IndusInd Bank", mark: "INDUSIND", logo: "/bank-logos/indusind.jpg", accent: "#9e302d" },
+  { name: "IDFC FIRST Bank", mark: "IDFC FIRST", logo: "/bank-logos/idfc.png", accent: "#a0252b" },
+  { name: "Bajaj Finance", mark: "BAJAJ", logo: "/bank-logos/bajaj.jpg", accent: "#0b72b8" },
+  { name: "Tata Capital", mark: "TATA", logo: "/bank-logos/tata.png", accent: "#0d579e" },
+  { name: "InCred Finance", mark: "InCred", logo: "/bank-logos/incred.jpg", accent: "#f58220" },
+  { name: "Poonawalla Fincorp", mark: "POONAWALLA", logo: "/bank-logos/poonawala.png", accent: "#183b7a" },
+  { name: "Aditya Birla Finance", mark: "ABFL", logo: "/bank-logos/abfl.jpg", accent: "#d9282a" },
+  { name: "Cholamandalam", mark: "CHOLA", logo: "/bank-logos/chola.png", accent: "#d84031" }
 ];
 
 export const features = [

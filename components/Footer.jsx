@@ -42,10 +42,10 @@ export default function Footer() {
         </div>
         <div>
           <h3>Contact</h3>
-          <a href={`tel:${contact.phone}`}><Phone size={16} /> {contact.phone}</a>
-          <a href={`tel:${contact.phone2}`}><Phone size={16} /> {contact.phone2}</a>
-          <a href={`mailto:${contact.email}`}><Mail size={16} /> {contact.email}</a>
-          <span><MapPin size={16} /> India-wide digital assistance</span>
+          <a href={`tel:${contact.phone}`}><span className="footer-icon call"><Phone size={16} /></span> {contact.phone}</a>
+          <a href={`tel:${contact.phone2}`}><span className="footer-icon call"><Phone size={16} /></span> {contact.phone2}</a>
+          <a href={`mailto:${contact.email}`}><span className="footer-icon mail"><Mail size={16} /></span> {contact.email}</a>
+          <span><span className="footer-icon location"><MapPin size={16} /></span> India-wide digital assistance</span>
         </div>
       </div>
       <div className="footer-bottom">
