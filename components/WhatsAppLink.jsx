@@ -17,7 +17,7 @@ function message() {
   const lines = ["Hi V2F, I would like help with a loan."];
   if (figures?.salary) lines.push(`Monthly in-hand salary: ${rupees(figures.salary)}`);
   if (figures?.emis) lines.push(`Current EMIs: ${rupees(figures.emis)}`);
-  if (figures?.wanted) lines.push(`Loan needed: ${rupees(figures.wanted)}`);
+  if (figures?.wanted) lines.push(`Loan amount: ${rupees(figures.wanted)}`);
   return lines.join("\n");
 }
 

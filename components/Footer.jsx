@@ -42,7 +42,7 @@ export default function Footer({ base = "" }) {
               <h3>Steps</h3>
               <ul>
                 <li><a href={`${base}#steps`}>The loan process</a></li>
-                <li><a href={`${base}#callback`}>Documents</a></li>
+                <li><a href={`${base}#callback`}>Documents needed</a></li>
               </ul>
             </div>
             <div className="span-2 footer__col">

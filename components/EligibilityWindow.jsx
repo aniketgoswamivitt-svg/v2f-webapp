@@ -26,7 +26,7 @@ export default function EligibilityWindow() {
         <span className="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span className="ui-title">Eligibility check</span>
         <span className="ui-spacer"></span>
-        <span className="ui-meta">Estimate at {ASSUMED_RATE}% over {ASSUMED_MONTHS} months</span>
+        <span className="ui-meta">Estimate at {ASSUMED_RATE}% over {ASSUMED_MONTHS / 12} years</span>
       </div>
       <div className="calc__body">
         <div className="calc__row">
@@ -35,17 +35,17 @@ export default function EligibilityWindow() {
             <input inputMode="numeric" value={salary} onChange={(e) => setSalary(e.target.value.replace(/\D/g, ""))} />
           </label>
           <label className="calc__field">
-            EMIs you pay now (₹)
+            Current EMIs (₹)
             <input inputMode="numeric" value={emis} onChange={(e) => setEmis(e.target.value.replace(/\D/g, ""))} />
           </label>
           <label className="calc__field">
-            Loan you need (₹)
+            Loan amount (₹)
             <input inputMode="numeric" value={wanted} onChange={(e) => setWanted(e.target.value.replace(/\D/g, ""))} />
           </label>
         </div>
         <dl className="calc__row calc__out" aria-live="polite">
           <div>
-            <dt>Room for a new EMI</dt>
+            <dt>EMI you can afford</dt>
             <dd>{rupees(result.capacity)}</dd>
           </div>
           <div>
@@ -53,12 +53,12 @@ export default function EligibilityWindow() {
             <dd>{rupees(result.loan)}</dd>
           </div>
           <div>
-            <dt>Covers your need</dt>
+            <dt>Covers the loan you need</dt>
             <dd>{result.fit}%</dd>
           </div>
         </dl>
         <p className="calc__note">
-          70% of salary, less current EMIs, repaid at {ASSUMED_RATE}% over {ASSUMED_MONTHS} months. The lender sets the final amount.
+          Assumes EMIs can take up to 70% of your salary, at {ASSUMED_RATE}% interest over {ASSUMED_MONTHS / 12} years. The lender sets the final amount.
         </p>
       </div>
     </div>

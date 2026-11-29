@@ -46,7 +46,7 @@ export const faqs = [
   {
     question: "How is my loan eligibility estimated?",
     answer:
-      "We take 70% of your in-hand salary, subtract the EMIs you already pay, and work out the loan that amount repays at 11.5% over 60 months. A lender may offer more or less."
+      "We take 70% of your in-hand salary, subtract your current EMIs, and work out the loan that amount repays at 11.5% over 5 years. A lender may offer more or less."
   },
   {
     question: "What details does a callback need?",

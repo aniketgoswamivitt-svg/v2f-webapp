@@ -92,7 +92,8 @@ export default function HomePage() {
             </ul>
             <p className="lenders__more">
               Also {otherLenders.slice(0, -1).join(", ")} and {otherLenders.at(-1)}. Rates and rules
-              differ by lender and change often, so V2F checks the current policy before you apply.
+              differ by lender and change often, so V2F checks the current policy before you apply. NBFCs
+              are non-bank lenders such as Bajaj Finance and Tata Capital.
             </p>
           </div>
         </section>
@@ -117,7 +118,7 @@ export default function HomePage() {
                       <dl>
                         <div><dt>In-hand salary</dt><dd>₹75,000</dd></div>
                         <div><dt>Current EMIs</dt><dd>₹12,000</dd></div>
-                        <div><dt>Room for a new EMI</dt><dd>₹40,500</dd></div>
+                        <div><dt>EMI you can afford</dt><dd>₹40,500</dd></div>
                         <div className="is-key"><dt>Estimated loan</dt><dd>₹18,41,000</dd></div>
                       </dl>
                     </div>
@@ -219,7 +220,7 @@ export default function HomePage() {
               encType="text/plain"
               data-endpoint={saves ? "/api/leads" : ""}
               data-sent="Your callback request is in. A V2F loan expert will call you at the time you chose."
-              data-failed="The request could not be sent. Call us or use WhatsApp instead."
+              data-failed="We couldn’t send your request. Your details are still here, so try again, or call or WhatsApp us."
               noValidate
             >
               <div className="field">
@@ -230,7 +231,7 @@ export default function HomePage() {
               <div className="field">
                 <label htmlFor="f-mobile">Mobile number</label>
                 <input id="f-mobile" name="mobile" type="tel" autoComplete="tel" inputMode="tel" pattern="[6-9][0-9]{9}" required aria-describedby="f-mobile-err" />
-                <p className="field__error" id="f-mobile-err" hidden>Write a 10-digit mobile number.</p>
+                <p className="field__error" id="f-mobile-err" hidden>Enter your 10-digit mobile number, without +91.</p>
               </div>
               <div className="field">
                 <label htmlFor="f-city">City</label>
@@ -248,7 +249,7 @@ export default function HomePage() {
                 <p className="field__error" id="f-amount-err" hidden>Write the loan amount as a number.</p>
               </div>
               <div className="field">
-                <label htmlFor="f-time">Time to call</label>
+                <label htmlFor="f-time">Best time to call</label>
                 <select id="f-time" name="time" required aria-describedby="f-time-err" defaultValue="">
                   <option value="" disabled>Choose a time</option>
                   {TIMES.map((time) => <option key={time}>{time}</option>)}

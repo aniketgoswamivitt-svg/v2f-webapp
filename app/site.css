@@ -160,3 +160,7 @@ main > section.section:not([data-moment]), footer.closing {
 
 /* ---- the spam trap: a field people never see or reach ---- */
 .callback__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---- the hero calculator sits on the sand ground, where the grey label colour reads only 3:1;
+   its labels and notes take the ink instead (16:1) ---- */
+.calc .calc__field, .calc .calc__out dt, .calc .calc__note, .calc .ui-meta, .calc .ui-title { color: var(--p-ink); }
