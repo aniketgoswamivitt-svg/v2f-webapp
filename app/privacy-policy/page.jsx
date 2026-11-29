@@ -1,6 +1,7 @@
 import Footer from "../../components/Footer";
 import Nav from "../../components/Nav";
 import { contact } from "../../data/site";
+import { leadsConfigured } from "../../lib/leads";
 
 export const metadata = {
   title: "Privacy at V2F: what the loan callback form collects",
@@ -8,6 +9,7 @@ export const metadata = {
 };
 
 export default function PrivacyPolicyPage() {
+  const saves = leadsConfigured();
   return (
     <>
       <Nav base="/" />
@@ -21,8 +23,9 @@ export default function PrivacyPolicyPage() {
               <h2>Details you send</h2>
               <p>
                 The callback form asks for your name, mobile number, city, monthly salary, loan amount
-                and a time to call. It opens your own email app; nothing is sent until you send that
-                email to {contact.company}.
+                and a time to call. {saves
+                  ? `When you press the button, these details are sent to ${contact.company} and stored so a loan expert can call you.`
+                  : `It opens your own email app; nothing is sent until you send that email to ${contact.company}.`}
               </p>
               <h2>The calculators</h2>
               <p>
@@ -31,7 +34,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <h2>Use of your details</h2>
               <p>
-                V2F uses the details you email to call you, compare lenders for your profile and, with
+                V2F uses the details you send to call you, compare lenders for your profile and, with
                 your consent, submit an application to the lender you choose.
               </p>
               <p><a className="link" href={`mailto:${contact.email}`}>Email {contact.email}</a></p>

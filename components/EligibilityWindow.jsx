@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { FIGURES_KEY } from "./WhatsAppLink";
 import { ASSUMED_MONTHS, ASSUMED_RATE, eligibility, rupees } from "../lib/loan";
 
 const toNumber = (value) => Math.max(0, Number(value) || 0);
@@ -10,6 +11,13 @@ export default function EligibilityWindow() {
   const [salary, setSalary] = useState("75000");
   const [emis, setEmis] = useState("12000");
   const [wanted, setWanted] = useState("800000");
+  // Kept for this visit only, so the WhatsApp message can carry the same figures.
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(FIGURES_KEY, JSON.stringify({ salary: toNumber(salary), emis: toNumber(emis), wanted: toNumber(wanted) }));
+    } catch {}
+  }, [salary, emis, wanted]);
+
   const result = eligibility(toNumber(salary), toNumber(emis), toNumber(wanted));
 
   return (

@@ -3,6 +3,8 @@ import EligibilityWindow from "../components/EligibilityWindow";
 import EmiFrame from "../components/EmiFrame";
 import Footer from "../components/Footer";
 import Nav from "../components/Nav";
+import WhatsAppLink from "../components/WhatsAppLink";
+import { leadsConfigured, TIMES } from "../lib/leads";
 import { contact, documents, faqs, lenderLogos, loanTypes, mainAction, otherLenders } from "../data/site";
 
 /* type: software (fintech: the calculators are the product's own UI)
@@ -12,6 +14,8 @@ import { contact, documents, faqs, lenderLogos, loanTypes, mainAction, otherLend
    moments: pinned-chapters in #steps */
 
 export default function HomePage() {
+  // Read when the site is built: with the Supabase keys set the form saves leads, else it opens email.
+  const saves = leadsConfigured();
   return (
     <>
       <Nav />
@@ -202,6 +206,7 @@ export default function HomePage() {
                 ))}
               </ul>
               <ul className="callback__direct">
+                <li><WhatsAppLink /></li>
                 <li><a className="link" href={`tel:+91${contact.phone}`}>Call {contact.phone}</a></li>
                 <li><a className="link" href={`tel:+91${contact.phone2}`}>Call {contact.phone2}</a></li>
                 <li><a className="link" href={`mailto:${contact.email}`}>Email {contact.email}</a></li>
@@ -212,7 +217,9 @@ export default function HomePage() {
               action={`mailto:${contact.email}`}
               method="post"
               encType="text/plain"
-              data-endpoint=""
+              data-endpoint={saves ? "/api/leads" : ""}
+              data-sent="Your callback request is in. A V2F loan expert will call you at the time you chose."
+              data-failed="The request could not be sent. Call us or use WhatsApp instead."
               noValidate
             >
               <div className="field">
@@ -244,10 +251,7 @@ export default function HomePage() {
                 <label htmlFor="f-time">Time to call</label>
                 <select id="f-time" name="time" required aria-describedby="f-time-err" defaultValue="">
                   <option value="" disabled>Choose a time</option>
-                  <option>9 to 11 in the morning</option>
-                  <option>11 to 1 in the afternoon</option>
-                  <option>2 to 4 in the afternoon</option>
-                  <option>4 to 6 in the evening</option>
+                  {TIMES.map((time) => <option key={time}>{time}</option>)}
                 </select>
                 <p className="field__error" id="f-time-err" hidden>Choose a time for the call.</p>
               </div>
@@ -256,11 +260,15 @@ export default function HomePage() {
                 <label htmlFor="f-consent">I agree that V2F may call me about loan comparison and my application.</label>
                 <p className="field__error" id="f-consent-err" hidden>Tick the box so V2F may call you.</p>
               </div>
+              <div className="callback__trap" aria-hidden="true">
+                <label htmlFor="f-website">Leave this empty</label>
+                <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
               <div className="btn-row">
                 <button className="btn btn--primary" type="submit">{mainAction}</button>
               </div>
               <p className="form__status" role="status" data-form-status=""></p>
-              <p className="t-small">The button opens your email app with these details, ready to send to V2F.</p>
+              {!saves && <p className="t-small">The button opens your email app with these details, ready to send to V2F.</p>}
             </form>
           </div>
         </section>

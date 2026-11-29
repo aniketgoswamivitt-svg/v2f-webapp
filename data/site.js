@@ -1,6 +1,7 @@
 export const contact = {
   phone: "8448540586",
   phone2: "9354034587",
+  whatsapp: "8448540586",
   email: "aniketgoswami@v2f.in",
   secondaryEmail: "nilesh.sharma@v2f.in",
   company: "Vitt Future Finance",

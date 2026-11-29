@@ -157,3 +157,6 @@ main > section.section:not([data-moment]), footer.closing {
   .emi__table :is(th, td):last-child { padding-right: 12px; }
   .calc__field { grid-template-columns: minmax(0, 1fr) 104px; }
 }
+
+/* ---- the spam trap: a field people never see or reach ---- */
+.callback__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
