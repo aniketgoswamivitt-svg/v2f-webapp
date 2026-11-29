@@ -1,56 +1,65 @@
-import Link from "next/link";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
-import { contact, loanTypes, navItems } from "../data/site";
+import Arrow from "./Arrow";
+import { contact, mainAction } from "../data/site";
 
-export default function Footer() {
+export default function Footer({ base = "" }) {
   return (
-    <footer className="footer">
-      <div className="footer-grid">
-        <div>
-          <Link href="/" className="footer-brand" aria-label="V2F home">
-            <span className="brand-mark">V2F</span>
+    <footer className="footer closing" id="contact" aria-labelledby="close-h">
+      <div className="wrap">
+        <div className="closing__cta close--type">
+          <div className="section-head">
+            <h2 id="close-h">Talk to a V2F loan expert</h2>
+            <p className="t-small muted">Final approval, rate and amount are the lender’s decision.</p>
+          </div>
+          <a className="btn btn--primary btn--xl btn--wide" href={`${base}#callback`}>
+            {mainAction}
+            <Arrow />
+          </a>
+        </div>
+        <div className="closing__links">
+          <div className="grid">
+            <div className="span-4 stack-4">
+              <a className="nav__logo" href={`${base}#top`}>
+                <span className="mark" data-mark="arc" aria-hidden="true"></span>
+                {contact.brand}
+              </a>
+              <p className="footer__lede">Loan comparison from Vitt Future Finance.</p>
+            </div>
+            <div className="span-2 footer__col">
+              <h3>Calculator</h3>
+              <ul>
+                <li><a href={`${base}#top`}>Eligibility check</a></li>
+                <li><a href={`${base}#emi`}>EMI schedule</a></li>
+              </ul>
+            </div>
+            <div className="span-2 footer__col">
+              <h3>Loans</h3>
+              <ul>
+                <li><a href={`${base}#loans`}>Loan types</a></li>
+                <li><a href={`${base}#lenders`}>Banks and NBFCs</a></li>
+              </ul>
+            </div>
+            <div className="span-2 footer__col">
+              <h3>Steps</h3>
+              <ul>
+                <li><a href={`${base}#steps`}>The loan process</a></li>
+                <li><a href={`${base}#callback`}>Documents</a></li>
+              </ul>
+            </div>
+            <div className="span-2 footer__col">
+              <h3>Questions</h3>
+              <ul>
+                <li><a href={`${base}#questions`}>Common questions</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="footer__legal">
             <span>
-              <strong>{contact.brand}</strong>
-              <small>Vitt Future Finance</small>
+              &copy; 2026 {contact.company} &nbsp; <a href="/privacy-policy">Privacy</a> &nbsp; <a href="/terms">Terms</a>
             </span>
-          </Link>
-          <p>
-            Compare lender routes, calculate affordability and request expert
-            guidance before submitting a loan application.
-          </p>
-          <Link className="footer-cta" href="/apply-now">
-            Start comparison <ArrowRight size={16} />
-          </Link>
+            <div className="socials"></div>
+            <span className="credits">Product names and logos are trademarks of their owners</span>
+          </div>
         </div>
-        <div>
-          <h3>Loans</h3>
-          {loanTypes.slice(0, 6).map((loan) => (
-            <span className="footer-link" key={loan}>
-              {loan}
-            </span>
-          ))}
-        </div>
-        <div>
-          <h3>Explore</h3>
-          {navItems.slice(1).map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-            </Link>
-          ))}
-          <Link href="/privacy-policy">Privacy Policy</Link>
-          <Link href="/terms">Terms</Link>
-        </div>
-        <div>
-          <h3>Contact</h3>
-          <a href={`tel:${contact.phone}`}><span className="footer-icon call"><Phone size={16} /></span> {contact.phone}</a>
-          <a href={`tel:${contact.phone2}`}><span className="footer-icon call"><Phone size={16} /></span> {contact.phone2}</a>
-          <a href={`mailto:${contact.email}`}><span className="footer-icon mail"><Mail size={16} /></span> {contact.email}</a>
-          <span><span className="footer-icon location"><MapPin size={16} /></span> India-wide digital assistance</span>
-        </div>
-      </div>
-      <div className="footer-bottom">
-        <span>&copy; 2026 Vitt Future Finance.</span>
-        <span>Final approval depends on lender policy and credit assessment.</span>
       </div>
     </footer>
   );

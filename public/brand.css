@@ -1,0 +1,16 @@
+/* V2F's own colours (white, navy, orange) and the dealt type, as the design kit's start.mjs brand
+   prints them. Loaded after the kit's stylesheets: layout.css resets --ly-scale. */
+:root {
+  --p-bg: #ffffff; --p-surface: #f5f3ef; --p-ink: #0e2238; --p-muted: #606f7f;
+  --p-accent: #e2690b; --p-accent-ink: #111111; --p-action: #e2690b; --p-action-ink: #111111;
+  --p-inv-bg: #0e2238; --p-inv-surface: #1c2f44; --p-inv-ink: #ffffff; --p-inv-muted: #9ba4af;
+  --p-inv-accent: #f47c20; --p-inv-accent-ink: #111111; --p-inv-action: #f47c20; --p-inv-action-ink: #111111;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}

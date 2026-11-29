@@ -1,0 +1,58 @@
+"use client";
+
+import { useState } from "react";
+import { ASSUMED_MONTHS, ASSUMED_RATE, eligibility, rupees } from "../lib/loan";
+
+const toNumber = (value) => Math.max(0, Number(value) || 0);
+
+// The hero's window: the eligibility check itself, live.
+export default function EligibilityWindow() {
+  const [salary, setSalary] = useState("75000");
+  const [emis, setEmis] = useState("12000");
+  const [wanted, setWanted] = useState("800000");
+  const result = eligibility(toNumber(salary), toNumber(emis), toNumber(wanted));
+
+  return (
+    <div className="ly-piece ui ui-panel calc">
+      <div className="ui-head">
+        <span className="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span className="ui-title">Eligibility check</span>
+        <span className="ui-spacer"></span>
+        <span className="ui-meta">Estimate at {ASSUMED_RATE}% over {ASSUMED_MONTHS} months</span>
+      </div>
+      <div className="calc__body">
+        <div className="calc__row">
+          <label className="calc__field">
+            Monthly in-hand salary (₹)
+            <input inputMode="numeric" value={salary} onChange={(e) => setSalary(e.target.value.replace(/\D/g, ""))} />
+          </label>
+          <label className="calc__field">
+            EMIs you pay now (₹)
+            <input inputMode="numeric" value={emis} onChange={(e) => setEmis(e.target.value.replace(/\D/g, ""))} />
+          </label>
+          <label className="calc__field">
+            Loan you need (₹)
+            <input inputMode="numeric" value={wanted} onChange={(e) => setWanted(e.target.value.replace(/\D/g, ""))} />
+          </label>
+        </div>
+        <dl className="calc__row calc__out" aria-live="polite">
+          <div>
+            <dt>Room for a new EMI</dt>
+            <dd>{rupees(result.capacity)}</dd>
+          </div>
+          <div>
+            <dt>Estimated loan</dt>
+            <dd>{rupees(result.loan)}</dd>
+          </div>
+          <div>
+            <dt>Covers your need</dt>
+            <dd>{result.fit}%</dd>
+          </div>
+        </dl>
+        <p className="calc__note">
+          70% of salary, less current EMIs, repaid at {ASSUMED_RATE}% over {ASSUMED_MONTHS} months. The lender sets the final amount.
+        </p>
+      </div>
+    </div>
+  );
+}
