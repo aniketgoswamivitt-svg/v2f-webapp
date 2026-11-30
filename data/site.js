@@ -1,79 +1,237 @@
 export const contact = {
   phone: "8448540586",
   phone2: "9354034587",
-  whatsapp: "8448540586",
   email: "aniketgoswami@v2f.in",
   secondaryEmail: "nilesh.sharma@v2f.in",
   company: "Vitt Future Finance",
   brand: "V2F"
 };
 
-export const mainAction = "Request a callback";
-
 export const navItems = [
-  { href: "#emi", label: "Calculator" },
-  { href: "#loans", label: "Loans" },
-  { href: "#lenders", label: "Lenders" },
-  { href: "#steps", label: "Steps" },
-  { href: "#questions", label: "Questions" }
+  { href: "/", label: "Home", icon: "Home" },
+  { href: "/compare-loans", label: "Compare Loans", icon: "SlidersHorizontal" },
+  { href: "/personal-loan", label: "Personal Loan", icon: "BadgeIndianRupee" },
+  { href: "/emi-calculator", label: "EMI Calculator", icon: "Calculator" },
+  { href: "/eligibility-calculator", label: "Eligibility", icon: "ShieldCheck" },
+  { href: "/partner-banks", label: "Banks", icon: "Building2" },
+  { href: "/blog", label: "Blog", icon: "BookOpen" },
+  { href: "/contact", label: "Contact", icon: "Mail" }
 ];
 
-// Lenders with a logo file in public/bank-logos.
-export const lenderLogos = [
-  { name: "HDFC Bank", logo: "/bank-logos/hdfc.webp" },
-  { name: "ICICI Bank", logo: "/bank-logos/icici.png" },
-  { name: "Axis Finance", logo: "/bank-logos/axis-finance.jpg" },
-  { name: "Kotak Mahindra Bank", logo: "/bank-logos/kotak.jpg" },
-  { name: "IndusInd Bank", logo: "/bank-logos/indusind.jpg" },
-  { name: "IDFC FIRST Bank", logo: "/bank-logos/idfc.png" },
-  { name: "Bajaj Finance", logo: "/bank-logos/bajaj.jpg" },
-  { name: "Tata Capital", logo: "/bank-logos/tata.png" },
-  { name: "InCred Finance", logo: "/bank-logos/incred.jpg" },
-  { name: "Poonawalla Fincorp", logo: "/bank-logos/poonawala.png" },
-  { name: "Aditya Birla Finance", logo: "/bank-logos/abfl.jpg" },
-  { name: "Cholamandalam", logo: "/bank-logos/chola.png" }
+export const loanTypes = [
+  "Personal Loans",
+  "Business Loans",
+  "Home Loans",
+  "Loan Against Property",
+  "Balance Transfer",
+  "Top-up Loans",
+  "Overdraft"
 ];
 
-// Partner lenders from the brief that have no logo file yet.
-export const otherLenders = ["Axis Bank", "Bandhan Bank", "Fullerton", "Finnable"];
-
-export const faqs = [
+export const productTiles = [
   {
-    question: "Does V2F approve the loan itself?",
-    answer:
-      "No. V2F compares lenders and handles the application with you. The lender decides, based on its policy, your credit score, employer, age and banking history."
+    title: "Personal Loan",
+    badge: "Fast Match",
+    href: "/personal-loan",
+    icon: "BadgeIndianRupee",
+    tone: "blue"
   },
   {
-    question: "How is my loan eligibility estimated?",
-    answer:
-      "We take 70% of your in-hand salary, subtract your current EMIs, and work out the loan that amount repays at 11.5% over 5 years. A lender may offer more or less."
+    title: "Credit Cards",
+    badge: "Compare",
+    href: "/compare-loans",
+    icon: "CreditCard",
+    tone: "mint"
   },
   {
-    question: "What details does a callback need?",
-    answer:
-      "Your name, mobile number, city, monthly in-hand salary and the amount you need. That is enough for a first lender match."
+    title: "Business Loan",
+    badge: "Working Capital",
+    href: "/compare-loans",
+    icon: "BriefcaseBusiness",
+    tone: "orange"
   },
   {
-    question: "Does V2F charge a fee for the loan?",
-    answer:
-      "Ask the V2F expert on your call. Any fee, and every lender charge such as the processing fee, is told to you before an application is filed."
+    title: "Home Loan",
+    badge: "Long Tenure",
+    href: "/compare-loans",
+    icon: "House",
+    tone: "violet"
+  },
+  {
+    title: "Loan Against Property",
+    badge: "Secured",
+    href: "/compare-loans",
+    icon: "Landmark",
+    tone: "teal"
+  },
+  {
+    title: "Balance Transfer",
+    badge: "Save EMI",
+    href: "/compare-loans",
+    icon: "Repeat2",
+    tone: "rose"
+  },
+  {
+    title: "EMI Calculator",
+    badge: "Free Tool",
+    href: "/emi-calculator",
+    icon: "Calculator",
+    tone: "green"
+  },
+  {
+    title: "Eligibility Check",
+    badge: "Instant",
+    href: "/eligibility-calculator",
+    icon: "ShieldCheck",
+    tone: "navy"
   }
 ];
 
-// Every kind of loan V2F takes from the first call to the day the money arrives.
-export const loanTypes = [
-  { name: "Personal loans", line: "For salaried and self-employed applicants. The loan V2F handles most." },
-  { name: "Business loans", line: "Working capital and expansion funding for business owners." },
-  { name: "Home loans", line: "For a purchase, construction or moving a running home loan." },
-  { name: "Loan against property", line: "A larger amount secured on a property you own." },
-  { name: "Balance transfer", line: "Moves a running loan to a lender with a lower rate." },
-  { name: "Top-up loans", line: "Extra funds on a loan you already repay." },
-  { name: "Overdraft", line: "A limit you draw on, with interest only on what you use." }
+export const partners = [
+  "HDFC Bank",
+  "ICICI Bank",
+  "Axis Bank",
+  "Kotak Mahindra Bank",
+  "IndusInd Bank",
+  "IDFC FIRST Bank",
+  "Bajaj Finance",
+  "Aditya Birla Finance",
+  "Axis Finance",
+  "Fullerton",
+  "Bandhan Bank",
+  "Poonawalla Fincorp",
+  "InCred",
+  "Tata Capital",
+  "Finnable",
+  "Cholamandalam"
 ];
 
-export const documents = [
-  { name: "Identity and address", line: "PAN and Aadhaar" },
-  { name: "Income", line: "Recent salary slips, or ITRs if self-employed" },
-  { name: "Employment", line: "Company ID or offer letter" },
-  { name: "Banking", line: "Statements of the salary account" }
+export const lenderLogos = [
+  { name: "HDFC Bank", mark: "HDFC", logo: "/bank-logos/hdfc.webp", logoClass: "logo-square", accent: "#004c8f" },
+  { name: "ICICI Bank", mark: "ICICI", logo: "/bank-logos/icici.png", logoClass: "logo-square logo-icici", accent: "#d84b25" },
+  { name: "Axis Finance", mark: "AXIS", logo: "/bank-logos/axis-finance.jpg", logoClass: "logo-square", accent: "#a20e4c" },
+  { name: "Kotak Mahindra Bank", mark: "KOTAK", logo: "/bank-logos/kotak.jpg", logoClass: "logo-square logo-kotak", accent: "#ed1c24" },
+  { name: "IndusInd Bank", mark: "INDUSIND", logo: "/bank-logos/indusind.jpg", accent: "#9e302d" },
+  { name: "IDFC FIRST Bank", mark: "IDFC FIRST", logo: "/bank-logos/idfc.png", accent: "#a0252b" },
+  { name: "Bajaj Finance", mark: "BAJAJ", logo: "/bank-logos/bajaj.jpg", accent: "#0b72b8" },
+  { name: "Tata Capital", mark: "TATA", logo: "/bank-logos/tata.png", accent: "#0d579e" },
+  { name: "InCred Finance", mark: "InCred", logo: "/bank-logos/incred.jpg", accent: "#f58220" },
+  { name: "Poonawalla Fincorp", mark: "POONAWALLA", logo: "/bank-logos/poonawala.png", accent: "#183b7a" },
+  { name: "Aditya Birla Finance", mark: "ABFL", logo: "/bank-logos/abfl.jpg", accent: "#d9282a" },
+  { name: "Cholamandalam", mark: "CHOLA", logo: "/bank-logos/chola.png", accent: "#d84031" }
+];
+
+export const features = [
+  {
+    title: "Lender matching",
+    body: "Shortlists lenders based on salary, location, loan amount, active EMIs and lender-fit signals."
+  },
+  {
+    title: "Eligibility estimate",
+    body: "Estimates approval range early so applicants avoid low-fit offers and wasted documentation."
+  },
+  {
+    title: "Document checklist",
+    body: "Shows the likely documents needed for salaried and self-employed customers before submission."
+  },
+  {
+    title: "WhatsApp support flow",
+    body: "Moves high-intent leads into a guided conversation with consent, status updates and reminders."
+  },
+  {
+    title: "Lead CRM",
+    body: "Keeps customer intent, lender fit, callbacks and document status visible for the V2F team."
+  },
+  {
+    title: "Call booking",
+    body: "Lets customers request a callback from a loan expert at the right stage of the journey."
+  }
+];
+
+export const trustItems = [
+  "SSL-secured application flow",
+  "Consent-first lead collection",
+  "Transparent comparison",
+  "No hidden charges messaging",
+  "OTP-ready verification path",
+  "Configurable lender rules"
+];
+
+export const faqs = [
+  {
+    question: "Does V2F approve the loan directly?",
+    answer: "V2F helps compare and process loan offers. Final approval depends on the lender's policy, bureau profile, employer profile, age and banking history."
+  },
+  {
+    question: "How do I request a callback?",
+    answer: "Use the callback tab or contact page to choose your preferred timing and a V2F expert will call you back."
+  },
+  {
+    question: "What details should I share for eligibility?",
+    answer: "Provide your company name, location, mobile number, monthly salary and loan amount so we can estimate lender fit more accurately."
+  },
+  {
+    question: "Which banks are available on V2F?",
+    answer: "V2F compares offers from leading banks and NBFCs, including HDFC, ICICI, Axis, Kotak, Bajaj Finance and more."
+  }
+];
+
+export const blogPosts = [
+  {
+    slug: "compare-personal-loans",
+    title: "How to compare personal loan offers without getting lost",
+    excerpt: "A practical checklist for interest rate, processing fees, tenure, EMI comfort and documentation."
+  },
+  {
+    slug: "eligibility-before-application",
+    title: "Why checking eligibility first saves time",
+    excerpt: "Understand salary buffers, active EMIs and lender policy fit before submitting applications."
+  },
+  {
+    slug: "balance-transfer-signals",
+    title: "When a loan balance transfer can make sense",
+    excerpt: "Look beyond the lower rate and calculate charges, tenure changes and total interest."
+  }
+];
+
+export const comparisonOffers = [
+  {
+    lender: "Prime salaried route",
+    rate: "9.99% onward",
+    tenure: "12-60 months",
+    fit: "Salary account, strong bureau, stable employer",
+    logo: "HDFC"
+  },
+  {
+    lender: "Fast disbursal route",
+    rate: "9.99% onward",
+    tenure: "6-48 months",
+    fit: "Urgent funds, clean bank statement, quick documentation",
+    logo: "AXIS"
+  },
+  {
+    lender: "High-ticket route",
+    rate: "9.99% onward",
+    tenure: "24-72 months",
+    fit: "Higher income, larger requirement, lower obligation ratio",
+    logo: "ICICI"
+  }
+];
+
+export const testimonials = [
+  {
+    quote: "The team helped me understand EMI comfort before pushing any application.",
+    name: "Salaried customer",
+    meta: "Personal loan comparison"
+  },
+  {
+    quote: "The documents were clear from the start, so the callback was productive.",
+    name: "Business owner",
+    meta: "Working capital route"
+  },
+  {
+    quote: "I could compare routes instead of guessing which bank to approach first.",
+    name: "Metro applicant",
+    meta: "Lender fit review"
+  }
 ];

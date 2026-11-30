@@ -1,42 +1,18 @@
-import Footer from "../../components/Footer";
-import Nav from "../../components/Nav";
+import SectionIntro from "../../components/SectionIntro";
 
 export const metadata = {
-  title: "Terms of the V2F loan comparison service",
-  description: "What Vitt Future Finance does and does not do when it compares loans and files an application for you."
+  title: "Terms | V2F Future Finance"
 };
 
 export default function TermsPage() {
   return (
-    <>
-      <Nav base="/" />
-      <main id="top">
-        <section className="section" aria-labelledby="terms-h">
-          <div className="wrap">
-            <div className="section-head">
-              <h1 id="terms-h">Terms of the service</h1>
-            </div>
-            <div className="legal">
-              <h2>Loan comparison</h2>
-              <p>
-                V2F compares loan offers from banks and NBFCs and submits applications through the
-                lender’s own process. V2F does not lend money.
-              </p>
-              <h2>Approval is the lender’s decision</h2>
-              <p>
-                The lender decides approval, rate, tenure and amount from its current policy and its
-                assessment of your profile.
-              </p>
-              <h2>Calculator figures are estimates</h2>
-              <p>
-                The eligibility and EMI figures on this site are estimates from the numbers you enter.
-                They are not an offer.
-              </p>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer base="/" />
-    </>
+    <section className="section soft">
+      <SectionIntro eyebrow="Terms" title="Terms and Conditions" body="Use this page as the site-level terms scaffold before legal review." />
+      <div className="grid three">
+        <article className="policy-card"><h3>Loan comparison</h3><p>V2F helps customers compare loan options and submit applications through lender or partner processes.</p></article>
+        <article className="policy-card"><h3>Approval disclaimer</h3><p>Loan approval, rate, tenure and amount are decided by the lender based on its latest policy and assessment.</p></article>
+        <article className="policy-card"><h3>Policy changes</h3><p>Bank and NBFC policies change frequently, so eligibility rules should remain configurable and reviewed often.</p></article>
+      </div>
+    </section>
   );
 }
