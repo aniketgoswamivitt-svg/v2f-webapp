@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, SlidersHorizontal } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import BankLogo from "../../components/BankLogo";
+import Icon from "../../components/Icon";
 import SectionIntro from "../../components/SectionIntro";
-import { comparisonOffers, lenderLogos, loanTypes } from "../../data/site";
+import { comparisonOffers, lenderLogos, loanTypeIcons, loanTypes } from "../../data/site";
 
 export const metadata = {
   title: "Compare Loans | V2F Future Finance"
@@ -12,6 +13,7 @@ export default function CompareLoansPage() {
   return (
     <section className="section soft">
       <SectionIntro
+        level={1}
         eyebrow="Compare loans"
         title="Shortlist the right lender route"
         body="Use rate, tenure and profile fit as starting signals. Final offers depend on lender checks and policy rules."
@@ -33,7 +35,7 @@ export default function CompareLoansPage() {
       <div className="section-intro" style={{ marginTop: 34 }}>
         <h2>Supported products</h2>
         <div className="partner-cloud">
-          {loanTypes.map((loan) => <span key={loan}><SlidersHorizontal size={16} /> {loan}</span>)}
+          {loanTypes.map((loan) => <span key={loan}><Icon name={loanTypeIcons[loan]} size={16} /> {loan}</span>)}
         </div>
       </div>
       <Link className="primary-action" href="/apply-now">

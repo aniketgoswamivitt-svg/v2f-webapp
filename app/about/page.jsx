@@ -9,6 +9,7 @@ export default function AboutPage() {
   return (
     <section className="section">
       <SectionIntro
+        level={1}
         eyebrow="About V2F"
         title="A modern DSA experience for loan comparison"
         body="Vitt Future Finance helps customers compare multiple offers and pursue the best approval route with transparent assistance."

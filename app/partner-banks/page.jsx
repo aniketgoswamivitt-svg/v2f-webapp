@@ -10,6 +10,7 @@ export default function PartnerBanksPage() {
   return (
     <section className="section soft">
       <SectionIntro
+        level={1}
         eyebrow="Partners"
         title="Banks and NBFCs in the comparison universe"
         body="Policy notes remain configurable because rates, approval criteria and documentation rules change frequently."

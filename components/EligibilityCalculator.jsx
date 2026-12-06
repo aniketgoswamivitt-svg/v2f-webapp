@@ -1,7 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Calculator, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
+import ToolIcon from "./ToolIcon";
+
+// From the V2F brief: up to 70% of in-hand salary can go to EMIs, and every Rs. 1,800 of
+// monthly EMI supports about Rs. 1 lakh of loan (roughly 6-7 years at 11%).
+const SALARY_SHARE = 0.7;
+const EMI_PER_LAKH = 1800;
 
 export default function EligibilityCalculator({ compact = false }) {
   const [name, setName] = useState("");
@@ -28,8 +34,8 @@ export default function EligibilityCalculator({ compact = false }) {
   };
 
   const result = useMemo(() => {
-    const availableEmiCapacity = Math.max(0, salary * 0.7 - existingEmis);
-    const eligibleLoan = availableEmiCapacity * 1800;
+    const availableEmiCapacity = Math.max(0, salary * SALARY_SHARE - existingEmis);
+    const eligibleLoan = (availableEmiCapacity / EMI_PER_LAKH) * 100000;
     const eligibleLakhs = eligibleLoan / 100000;
     const fitScore = amount ? Math.min(100, Math.round((eligibleLoan / amount) * 100)) : 0;
     return { availableEmiCapacity, eligibleLakhs, eligibleLoan, fitScore };
@@ -38,7 +44,7 @@ export default function EligibilityCalculator({ compact = false }) {
   return (
     <div className={compact ? "calc-card compact" : "calc-card"}>
       <div className="calc-title">
-        <span className="tool-icon eligibility"><Calculator size={22} /></span>
+        <span className="tool-icon eligibility"><ToolIcon name="eligibility" size={44} /></span>
         <div>
           <h2>Instant Eligibility</h2>
           <p>Estimate using income, active EMI obligations and requested amount.</p>
@@ -90,7 +96,7 @@ export default function EligibilityCalculator({ compact = false }) {
       </div>
       <p className="disclaimer">
         <CheckCircle2 size={16} />
-        Formula used: available EMI capacity = 70% of in-hand salary minus existing EMIs; estimated loan = available EMI capacity x 1800. Final eligibility depends on lender policy, credit score, employer profile, age and banking history.
+        Formula used: available EMI capacity = 70% of in-hand salary minus existing EMIs; estimated loan = Rs. 1 lakh for every Rs. 1,800 of available EMI capacity. Final eligibility depends on lender policy, credit score, employer profile, age and banking history.
       </p>
     </div>
   );

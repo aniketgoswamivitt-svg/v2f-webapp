@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BarChart3, IndianRupee } from "lucide-react";
+import { BarChart3 } from "lucide-react";
+import ToolIcon from "./ToolIcon";
 
 function calculateEmi(principal, annualRate, months) {
   const monthlyRate = annualRate / 12 / 100;
@@ -13,7 +14,7 @@ function calculateEmi(principal, annualRate, months) {
 export default function EmiCalculator() {
   const [principal, setPrincipal] = useState(800000);
   const [rate, setRate] = useState(11.5);
-  const [tenure, setTenure] = useState("0");
+  const [tenure, setTenure] = useState("60");
 
   const handlePrincipalChange = (e) => {
     const val = e.target.value;
@@ -36,7 +37,8 @@ export default function EmiCalculator() {
     const tenureMonths = Number(tenure) || 0;
     const emi = calculateEmi(principal, rate, tenureMonths);
     const totalPayment = emi * tenureMonths;
-    const totalInterest = totalPayment - principal;
+    // With no tenure there is no loan to repay yet, so show zero rather than minus the principal.
+    const totalInterest = emi ? totalPayment - principal : 0;
     const rows = [];
     let balance = principal;
     const monthlyRate = rate / 12 / 100;
@@ -54,7 +56,7 @@ export default function EmiCalculator() {
   return (
     <div className="calc-card wide">
       <div className="calc-title">
-        <span className="tool-icon emi"><IndianRupee size={22} /></span>
+        <span className="tool-icon emi"><ToolIcon name="emi" size={44} /></span>
         <div>
           <h2>EMI Calculator</h2>
           <p>Model EMI, total interest and the first year schedule.</p>
@@ -90,7 +92,8 @@ export default function EmiCalculator() {
       </div>
       <div className="chart-panel">
         <div className="chart-heading"><BarChart3 size={18} /> First 12 months amortization</div>
-        {result.rows.map((row) => (
+        {!result.emi && <p className="chart-empty">Enter a loan amount and tenure to see the schedule.</p>}
+        {!!result.emi && result.rows.map((row) => (
           <div className="schedule-row" key={row.month}>
             <span>Month {row.month}</span>
             <div className="bar">
