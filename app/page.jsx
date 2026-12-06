@@ -3,9 +3,9 @@ import {
   ArrowRight,
   BadgeIndianRupee,
   BriefcaseBusiness,
+  Building2,
   Calculator,
   CheckCircle2,
-  CreditCard,
   House,
   Landmark,
   Quote,
@@ -14,6 +14,7 @@ import {
   TimerReset
 } from "lucide-react";
 import EligibilityCalculator from "../components/EligibilityCalculator";
+import EmployerCheck from "../components/EmployerCheck";
 import FaqList from "../components/FaqList";
 import Icon from "../components/Icon";
 import BankLogo from "../components/BankLogo";
@@ -31,8 +32,8 @@ import {
 const iconMap = {
   BadgeIndianRupee,
   BriefcaseBusiness,
+  Building2,
   Calculator,
-  CreditCard,
   House,
   Landmark,
   Repeat2,
@@ -129,6 +130,17 @@ export default function HomePage() {
             body="Estimate how much you can borrow from your monthly income and existing EMIs, then ask a V2F expert to match you with lenders."
           />
           <EligibilityCalculator compact />
+        </div>
+      </section>
+
+      <section className="section soft">
+        <div className="two-column">
+          <SectionIntro
+            eyebrow="Employer check"
+            title="Your company decides more than you think"
+            body="Lenders sort employers into categories that set your interest rate and loan amount. Search your company to see how each lender rates it."
+          />
+          <EmployerCheck compact />
         </div>
       </section>
 

@@ -13,6 +13,7 @@ Each lead looks like this:
   "name": "Ravi Kumar",
   "mobile": "9876543210",
   "company": "Example Pvt Ltd",
+  "companyId": "578fee69-58ef-436f-8a92-eca05be25ace",
   "location": "Noida",
   "monthlySalary": 75000,
   "existingEmis": 12000,
@@ -23,7 +24,8 @@ Each lead looks like this:
 }
 ```
 
-`callbackTime` is empty on forms that do not ask for it.
+`callbackTime` is empty on forms that do not ask for it. `companyId` is set when the visitor
+picked their employer from the suggestions, and empty when they typed a name that is not listed.
 
 ## Free option: a Google Sheet
 
@@ -38,7 +40,7 @@ Each lead looks like this:
 ```js
 function doPost(e) {
   var lead = JSON.parse(e.postData.contents);
-  var columns = ["submittedAt", "name", "mobile", "company", "location", "monthlySalary",
+  var columns = ["submittedAt", "name", "mobile", "company", "companyId", "location", "monthlySalary",
     "existingEmis", "loanAmount", "callbackTime", "page", "consent"];
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   if (sheet.getLastRow() === 0) sheet.appendRow(columns);

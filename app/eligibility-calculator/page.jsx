@@ -1,4 +1,5 @@
 import EligibilityCalculator from "../../components/EligibilityCalculator";
+import EmployerCheck from "../../components/EmployerCheck";
 import LeadForm from "../../components/LeadForm";
 import SectionIntro from "../../components/SectionIntro";
 
@@ -17,6 +18,9 @@ export default function EligibilityPage() {
       <div className="two-column">
         <EligibilityCalculator />
         <LeadForm title="Send details for lender matching" />
+      </div>
+      <div className="employer-page" style={{ marginTop: 34 }}>
+        <EmployerCheck />
       </div>
     </section>
   );

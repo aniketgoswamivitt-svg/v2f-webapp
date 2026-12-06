@@ -3,6 +3,7 @@
 import { Send } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import CompanyAutocomplete from "./CompanyAutocomplete";
 import { contact } from "../data/site";
 import { CALLBACK_TIMES, CONSENT_TEXT } from "../lib/leads";
 
@@ -75,7 +76,7 @@ export default function LeadForm({ title = "Start your application", showTiming 
           {errorFor("mobile")}
         </label>
         <label>Company name
-          <input name="company" required autoComplete="organization" placeholder="Employer or company" aria-invalid={!!fieldErrors.company} />
+          <CompanyAutocomplete name="company" required placeholder="Employer or company" invalid={!!fieldErrors.company} />
           {errorFor("company")}
         </label>
         <label>Location

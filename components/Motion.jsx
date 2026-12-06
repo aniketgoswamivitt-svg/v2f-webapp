@@ -16,6 +16,7 @@ const REVEAL_TARGETS = [
   ".trust-list span",
   ".calc-card",
   ".form-card",
+  ".employer-check",
   ".blog-card",
   ".policy-card",
   ".compare-row",

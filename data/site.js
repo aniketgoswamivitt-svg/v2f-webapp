@@ -37,10 +37,10 @@ export const productTiles = [
     tone: "blue"
   },
   {
-    title: "Credit Cards",
-    badge: "Compare",
-    href: "/compare-loans",
-    icon: "CreditCard",
+    title: "Employer Check",
+    badge: "Free check",
+    href: "/employer-check",
+    icon: "Building2",
     tone: "mint"
   },
   {

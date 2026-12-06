@@ -5,6 +5,7 @@ import { contact, loanTypeIcons, loanTypes, navItems } from "../data/site";
 
 const exploreLinks = [
   ...navItems.slice(1),
+  { href: "/employer-check", label: "Employer Check" },
   { href: "/about", label: "About V2F" },
   { href: "/faq", label: "FAQ" },
   { href: "/privacy-policy", label: "Privacy Policy" },

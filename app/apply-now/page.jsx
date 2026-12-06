@@ -11,7 +11,7 @@ export default function ApplyNowPage() {
       <SectionIntro
         eyebrow="Apply now"
         title="Start lender matching"
-        body="Share basic profile details, confirm consent and let the V2F team continue the comparison workflow."
+        body="Share a few details and a V2F loan expert will call you to compare offers from lenders that suit your profile."
         align="center"
       />
       <div style={{ maxWidth: 920, margin: "0 auto" }}>
