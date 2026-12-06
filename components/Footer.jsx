@@ -1,6 +1,15 @@
 import Link from "next/link";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
-import { contact, loanTypes, navItems } from "../data/site";
+import { ArrowRight, ChevronRight, Mail, MapPin, Phone } from "lucide-react";
+import Icon from "./Icon";
+import { contact, loanTypeIcons, loanTypes, navItems } from "../data/site";
+
+const exploreLinks = [
+  ...navItems.slice(1),
+  { href: "/about", label: "About V2F" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms" }
+];
 
 export default function Footer() {
   return (
@@ -25,20 +34,24 @@ export default function Footer() {
         <div>
           <h3>Loans</h3>
           {loanTypes.slice(0, 6).map((loan) => (
-            <span className="footer-link" key={loan}>
+            <Link
+              className="footer-link"
+              key={loan}
+              href={loan === "Personal Loans" ? "/personal-loan" : "/compare-loans"}
+            >
+              <Icon name={loanTypeIcons[loan]} size={16} className="footer-link-icon" />
               {loan}
-            </span>
+            </Link>
           ))}
         </div>
         <div>
           <h3>Explore</h3>
-          {navItems.slice(1).map((item) => (
-            <Link key={item.href} href={item.href}>
+          {exploreLinks.map((item) => (
+            <Link className="footer-link" key={item.href} href={item.href}>
+              <ChevronRight size={15} className="footer-link-icon" aria-hidden="true" />
               {item.label}
             </Link>
           ))}
-          <Link href="/privacy-policy">Privacy Policy</Link>
-          <Link href="/terms">Terms</Link>
         </div>
         <div>
           <h3>Contact</h3>

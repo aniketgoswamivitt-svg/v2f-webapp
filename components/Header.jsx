@@ -9,6 +9,7 @@ import {
   Calculator,
   Home,
   Landmark,
+  LogIn,
   Mail,
   Menu,
   MessageCircle,
@@ -17,19 +18,39 @@ import {
   SlidersHorizontal,
   X
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { contact, navItems } from "../data/site";
+
+const navIcons = {
+  BadgeIndianRupee,
+  BookOpen,
+  Building2,
+  Calculator,
+  Home,
+  Mail,
+  ShieldCheck,
+  SlidersHorizontal
+};
 
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  // Close the mobile menu when the page changes or the visitor presses Escape.
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => event.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <header className="site-header">
       <div className="utility-bar">
         <span>India-wide loan comparison and DSA assistance</span>
         <div>
-          <a href={`tel:${contact.phone}`}><span className="utility-icon call"><Phone size={15} /></span> Talk to Expert</a>
+          <a href={`tel:${contact.phone}`}><span className="utility-icon call ring"><Phone size={15} /></span> Talk to Expert</a>
           <Link href="/callback"><span className="utility-icon message"><MessageCircle size={15} /></span> Request Callback</Link>
         </div>
       </div>
@@ -46,30 +67,22 @@ export default function Header() {
         <button
           className="icon-button menu-toggle"
           aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          aria-controls="primary-navigation"
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? <X size={20} /> : <Menu size={20} />}
+          {open ? <X key="close" size={20} /> : <Menu key="open" size={20} />}
         </button>
 
-        <nav className={open ? "nav open" : "nav"} aria-label="Primary navigation">
+        <nav id="primary-navigation" className={open ? "nav open" : "nav"} aria-label="Primary navigation">
           {navItems.map((item) => {
-            const icons = {
-              BadgeIndianRupee,
-              BookOpen,
-              Building2,
-              Calculator,
-              Home,
-              Mail,
-              ShieldCheck,
-              SlidersHorizontal
-            };
-            const Icon = icons[item.icon] ?? Landmark;
-
+            const Icon = navIcons[item.icon] ?? Landmark;
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={pathname === item.href ? "active" : ""}
+                aria-current={pathname === item.href ? "page" : undefined}
                 onClick={() => setOpen(false)}
               >
                 <span className="nav-icon"><Icon size={15} /></span>
@@ -77,10 +90,22 @@ export default function Header() {
               </Link>
             );
           })}
+          <div className="nav-actions">
+            <Link className="primary-action" href="/apply-now" onClick={() => setOpen(false)}>
+              <BadgeIndianRupee size={17} /> Apply Now
+            </Link>
+            <a className="outline-action" href={`tel:${contact.phone}`}>
+              <Phone size={17} /> Talk to Expert
+            </a>
+            <Link className="ghost-action" href="/sign-in" onClick={() => setOpen(false)}>
+              <LogIn size={17} /> Sign In
+            </Link>
+          </div>
         </nav>
 
         <div className="header-actions">
           <Link className="outline-action" href="/sign-in">
+            <LogIn size={16} />
             Sign In
           </Link>
           <Link className="primary-action" href="/apply-now">

@@ -14,16 +14,16 @@ export default function SignInPage() {
       <SectionIntro
         eyebrow="Customer access"
         title="Continue your V2F loan journey"
-        body="Use the quick request flow while customer OTP and CRM login modules are connected."
+        body="Online accounts are coming soon. Until then, a V2F expert can pick up your application by phone."
         align="center"
       />
       <div className="two-column">
         <div className="feature-card">
           <LockKeyhole size={28} />
-          <h3>Secure access flow</h3>
+          <h3>Need help with your application?</h3>
           <p>
-            The brief calls for OTP-ready verification and consent-first lead
-            handling. This page is ready to connect to that login experience.
+            Call us, or leave your details and we will call you back at the time
+            you choose to update you on your loan.
           </p>
           <div className="card-actions" style={{ marginTop: 22 }}>
             <a className="primary-action" href={`tel:${contact.phone}`}>

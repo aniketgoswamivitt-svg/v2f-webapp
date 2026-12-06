@@ -124,38 +124,54 @@ export const lenderLogos = [
 export const features = [
   {
     title: "Lender matching",
-    body: "Shortlists lenders based on salary, location, loan amount, active EMIs and lender-fit signals."
+    body: "We shortlist lenders that suit your salary, city, loan amount and existing EMIs.",
+    icon: "Landmark"
   },
   {
     title: "Eligibility estimate",
-    body: "Estimates approval range early so applicants avoid low-fit offers and wasted documentation."
+    body: "See a realistic loan range before you apply, so you skip offers you are unlikely to get.",
+    icon: "Gauge"
   },
   {
     title: "Document checklist",
-    body: "Shows the likely documents needed for salaried and self-employed customers before submission."
+    body: "Know exactly which papers to keep ready, whether you are salaried or self-employed.",
+    icon: "FileCheck2"
   },
   {
-    title: "WhatsApp support flow",
-    body: "Moves high-intent leads into a guided conversation with consent, status updates and reminders."
+    title: "One expert, start to finish",
+    body: "The same V2F loan expert guides you from the first call to the lender's decision.",
+    icon: "Headset"
   },
   {
-    title: "Lead CRM",
-    body: "Keeps customer intent, lender fit, callbacks and document status visible for the V2F team."
+    title: "Costs explained up front",
+    body: "Rate, processing fee and total cost are laid out side by side before you choose.",
+    icon: "ReceiptIndianRupee"
   },
   {
-    title: "Call booking",
-    body: "Lets customers request a callback from a loan expert at the right stage of the journey."
+    title: "Callback at your time",
+    body: "Pick a time slot and a loan expert calls you then, not in the middle of your workday.",
+    icon: "CalendarClock"
   }
 ];
 
 export const trustItems = [
-  "SSL-secured application flow",
-  "Consent-first lead collection",
-  "Transparent comparison",
-  "No hidden charges messaging",
-  "OTP-ready verification path",
-  "Configurable lender rules"
+  { label: "SSL-secured website", icon: "LockKeyhole" },
+  { label: "We call only with your consent", icon: "PhoneCall" },
+  { label: "Side-by-side comparison", icon: "Scale" },
+  { label: "No hidden charges", icon: "BadgePercent" },
+  { label: "Up-to-date lender rules", icon: "RefreshCw" },
+  { label: "16+ banks and NBFCs", icon: "Building2" }
 ];
+
+export const loanTypeIcons = {
+  "Personal Loans": "BadgeIndianRupee",
+  "Business Loans": "BriefcaseBusiness",
+  "Home Loans": "House",
+  "Loan Against Property": "Landmark",
+  "Balance Transfer": "Repeat2",
+  "Top-up Loans": "TrendingUp",
+  "Overdraft": "Wallet"
+};
 
 export const faqs = [
   {
@@ -180,17 +196,26 @@ export const blogPosts = [
   {
     slug: "compare-personal-loans",
     title: "How to compare personal loan offers without getting lost",
-    excerpt: "A practical checklist for interest rate, processing fees, tenure, EMI comfort and documentation."
+    excerpt: "A practical checklist for interest rate, processing fees, tenure, EMI comfort and documentation.",
+    href: "/compare-loans",
+    cta: "Compare loans",
+    icon: "Scale"
   },
   {
     slug: "eligibility-before-application",
     title: "Why checking eligibility first saves time",
-    excerpt: "Understand salary buffers, active EMIs and lender policy fit before submitting applications."
+    excerpt: "Understand salary buffers, active EMIs and lender policy fit before submitting applications.",
+    href: "/eligibility-calculator",
+    cta: "Check eligibility",
+    icon: "Gauge"
   },
   {
     slug: "balance-transfer-signals",
     title: "When a loan balance transfer can make sense",
-    excerpt: "Look beyond the lower rate and calculate charges, tenure changes and total interest."
+    excerpt: "Look beyond the lower rate and calculate charges, tenure changes and total interest.",
+    href: "/emi-calculator",
+    cta: "Work out your EMI",
+    icon: "Repeat2"
   }
 ];
 

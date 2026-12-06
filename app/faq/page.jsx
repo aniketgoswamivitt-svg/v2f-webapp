@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FaqList from "../../components/FaqList";
 import SectionIntro from "../../components/SectionIntro";
 import { faqs } from "../../data/site";
 
@@ -15,14 +16,7 @@ export default function FAQPage() {
         body="Find quick answers to the most common questions about V2F, eligibility and callback support."
         align="center"
       />
-      <div className="grid three">
-        {faqs.map((faq) => (
-          <article className="feature-card" key={faq.question}>
-            <h3>{faq.question}</h3>
-            <p>{faq.answer}</p>
-          </article>
-        ))}
-      </div>
+      <FaqList faqs={faqs} />
       <div className="section-intro center" style={{ marginTop: "40px" }}>
         <p>
           Still have questions? <Link href="/callback">Request a callback</Link> and our team will call you at a time that works.
