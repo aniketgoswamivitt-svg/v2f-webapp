@@ -2484,3 +2484,426 @@ a.tag {
     transform: translateY(-4px) scale(0.98);
   }
 }
+
+/* ---------- Typography: Anek Latin ---------- */
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-anek), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+
+body {
+  font-size: 16.5px;
+}
+
+h1,
+h2,
+h3,
+.section-heading-row h2,
+.brand strong,
+.footer-brand strong,
+.stat-strip strong,
+.result-grid strong {
+  font-family: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+.section-heading-row h2 {
+  font-variation-settings: "wdth" 118;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.hero-copy h1,
+.hero-copy h1 span {
+  color: var(--blue-deep);
+  font-weight: 760;
+}
+
+.hero-copy h1 {
+  font-size: clamp(40px, 5vw, 66px);
+  line-height: 1.02;
+}
+
+.section-intro h1,
+.section-intro h2 {
+  margin-top: 14px;
+  margin-bottom: 12px;
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.08;
+}
+
+.stat-strip strong {
+  font-variation-settings: "wdth" 125;
+  font-weight: 760;
+}
+
+h3 {
+  font-weight: 700;
+}
+
+.eyebrow {
+  text-transform: none;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+/* ---------- Tool icons (components/ToolIcon.jsx) ---------- */
+
+.ti {
+  display: block;
+  overflow: visible;
+  color: var(--tile-color, var(--orange));
+}
+
+.ti-line {
+  fill: none;
+  stroke: var(--blue-deep);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+
+.ti-body {
+  fill: #ffffff;
+}
+
+.ti-soft-fill,
+.ti-soft {
+  fill: currentColor;
+  fill-opacity: 0.22;
+}
+
+.ti-accent,
+.ti-key.ti-accent {
+  fill: currentColor;
+}
+
+.ti-ring {
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.ti-white {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ti-stroke-accent {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ti-thick {
+  stroke-width: 4.5;
+}
+
+.ti-needle {
+  fill: none;
+  stroke: var(--blue-deep);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ti-window,
+.ti-key {
+  fill: var(--blue-deep);
+  fill-opacity: 0.16;
+}
+
+.ti-check {
+  stroke-dasharray: 1;
+}
+
+.ti g {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Appear: lines draw in, then each icon's own detail lands. Held back until a scroll
+   reveal starts, so the drawing happens where the visitor can see it. */
+.ti .ti-line {
+  animation: ti-draw 1100ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 120ms) backwards;
+}
+
+.ti .a-check {
+  animation: ti-draw 520ms var(--ease-out) backwards;
+}
+
+.ti .a-check:nth-of-type(1) { animation-delay: calc(var(--reveal-delay, 0ms) + 700ms); }
+.ti .a-check:nth-of-type(2) { animation-delay: calc(var(--reveal-delay, 0ms) + 860ms); }
+.ti .a-check:nth-of-type(3) { animation-delay: calc(var(--reveal-delay, 0ms) + 1020ms); }
+
+.ti .a-pop {
+  animation: ti-pop 640ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--reveal-delay, 0ms) + 650ms) backwards;
+}
+
+.ti .a-sweep {
+  animation: ti-sweep 1500ms cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--reveal-delay, 0ms) + 450ms) backwards;
+}
+
+.ti .a-tilt {
+  animation: ti-settle 1400ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--reveal-delay, 0ms) + 450ms) backwards;
+}
+
+.ti .a-rise > * {
+  animation: ti-rise 520ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.ti .a-rise > :nth-child(1) { animation-delay: calc(var(--reveal-delay, 0ms) + 600ms); }
+.ti .a-rise > :nth-child(2) { animation-delay: calc(var(--reveal-delay, 0ms) + 720ms); }
+.ti .a-rise > :nth-child(3) { animation-delay: calc(var(--reveal-delay, 0ms) + 840ms); }
+
+.ti .a-fadein {
+  animation: ti-light 600ms ease-out calc(var(--reveal-delay, 0ms) + 600ms) backwards;
+}
+
+/* Until the card around it is revealed, the icon waits. */
+.motion-ready [data-reveal]:not(.is-revealed) .ti :is(.ti-line, .a-check, .a-pop, .a-sweep, .a-tilt, .a-fadein),
+.motion-ready [data-reveal]:not(.is-revealed) .ti .a-rise > * {
+  animation: none;
+  opacity: 0;
+}
+
+/* Hover or keyboard focus on the card plays the icon's own motion. */
+:is(.product-tile, .feature-card, .calc-card, .form-card, .employer-check, .blog-card):is(:hover, :focus-visible, :focus-within) .ti .h-flip {
+  animation: ti-flip 700ms var(--ease-in-out);
+}
+
+:is(.product-tile, .feature-card, .calc-card, .form-card, .employer-check):is(:hover, :focus-visible) .ti .h-bob {
+  animation: ti-bob 620ms var(--ease-out);
+}
+
+:is(.product-tile, .feature-card, .calc-card, .employer-check):is(:hover, :focus-visible) .ti .h-wiggle {
+  animation: ti-wiggle 900ms var(--ease-out);
+}
+
+:is(.product-tile, .feature-card):is(:hover, :focus-visible) .ti .h-tilt {
+  animation: ti-tilt 1100ms var(--ease-out);
+}
+
+:is(.feature-card):is(:hover, :focus-visible) .ti .h-spin {
+  animation: ti-spin 1100ms var(--ease-in-out);
+}
+
+:is(.product-tile, .calc-card):is(:hover, :focus-visible) .ti .h-press > * {
+  animation: ti-press 320ms ease-out;
+}
+
+.h-press > :nth-child(2) { animation-delay: 60ms !important; }
+.h-press > :nth-child(5) { animation-delay: 140ms !important; }
+.h-press > :nth-child(9) { animation-delay: 230ms !important; }
+.h-press > :not(:nth-child(2), :nth-child(5), :nth-child(9)) { animation-name: none !important; }
+
+:is(.product-tile, .calc-card):is(:hover, :focus-visible) .ti .h-digits {
+  animation: ti-blink 700ms steps(2) 2;
+}
+
+:is(.product-tile, .employer-check):is(:hover, :focus-visible) .ti .h-blink > * {
+  animation: ti-blink 520ms steps(2);
+}
+
+.h-blink > :nth-child(2) { animation-delay: 80ms; }
+.h-blink > :nth-child(3) { animation-delay: 160ms; }
+.h-blink > :nth-child(4) { animation-delay: 240ms; }
+.h-blink > :nth-child(5) { animation-delay: 320ms; }
+.h-blink > :nth-child(6) { animation-delay: 400ms; }
+
+.ti .h-smoke {
+  opacity: 0.9;
+}
+
+:is(.product-tile):is(:hover, :focus-visible) .ti .h-smoke {
+  animation: ti-smoke 1300ms ease-out 2;
+}
+
+:is(.product-tile):is(:hover, :focus-visible) .ti .h-nudge-r {
+  animation: ti-nudge-r 700ms var(--ease-out);
+}
+
+:is(.product-tile):is(:hover, :focus-visible) .ti .h-nudge-l {
+  animation: ti-nudge-l 700ms var(--ease-out);
+}
+
+:is(.feature-card, .form-card):is(:hover, :focus-within) .ti .h-wave > * {
+  animation: ti-wave 900ms ease-out;
+}
+
+.h-wave > :nth-child(2) { animation-delay: 150ms; }
+
+/* Icon holders: the product circle and the tool header get a light, tinted ground. */
+.product-icon {
+  border: 0;
+  box-shadow: inset 0 0 0 1px rgba(10, 29, 52, 0.06);
+}
+
+.product-tile:hover .product-icon {
+  transform: translateY(-4px);
+}
+
+.tool-icon.emi,
+.tool-icon.eligibility,
+.tool-icon.employer,
+.tool-icon.form {
+  width: 60px;
+  height: 60px;
+  flex: 0 0 auto;
+  background: #fff3eb;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(244, 124, 32, 0.18);
+}
+
+.tool-icon.eligibility { --tile-color: #12a26e; background: #e9f8f1; box-shadow: inset 0 0 0 1px rgba(18, 162, 110, 0.18); }
+.tool-icon.employer { --tile-color: #0a8d99; background: #e9fbfc; box-shadow: inset 0 0 0 1px rgba(10, 141, 153, 0.18); }
+.tool-icon.form { --tile-color: #6e56cf; background: #f1eeff; box-shadow: inset 0 0 0 1px rgba(110, 86, 207, 0.18); }
+
+.card-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+}
+
+.feature-card .card-icon { --tile-color: var(--orange); }
+.feature-card:nth-child(3n + 2) .card-icon { --tile-color: #12a26e; }
+.feature-card:nth-child(3n) .card-icon { --tile-color: #6e56cf; }
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.feature-card, .policy-card, .blog-card):hover .card-icon {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes ti-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes ti-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.4);
+  }
+}
+
+@keyframes ti-sweep {
+  from {
+    transform: rotate(-95deg);
+  }
+}
+
+@keyframes ti-settle {
+  from {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes ti-light {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ti-rise {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes ti-flip {
+  50% {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes ti-bob {
+  40% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ti-wiggle {
+  25% {
+    transform: rotate(-40deg);
+  }
+  60% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes ti-tilt {
+  25% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(7deg);
+  }
+  85% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes ti-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ti-press {
+  50% {
+    transform: scale(0.72);
+    fill: var(--orange);
+    fill-opacity: 0.9;
+  }
+}
+
+@keyframes ti-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes ti-smoke {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+  40% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(1.2);
+  }
+}
+
+@keyframes ti-nudge-r {
+  40% {
+    transform: translate(2px, 2px) rotate(12deg);
+  }
+}
+
+@keyframes ti-nudge-l {
+  40% {
+    transform: translate(-2px, -2px) rotate(12deg);
+  }
+}
+
+@keyframes ti-wave {
+  50% {
+    opacity: 0.2;
+  }
+}

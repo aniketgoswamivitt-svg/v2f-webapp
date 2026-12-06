@@ -1,22 +1,15 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  BadgeIndianRupee,
-  BriefcaseBusiness,
-  Building2,
-  Calculator,
   CheckCircle2,
-  House,
-  Landmark,
   Quote,
-  Repeat2,
-  ShieldCheck,
   TimerReset
 } from "lucide-react";
 import EligibilityCalculator from "../components/EligibilityCalculator";
 import EmployerCheck from "../components/EmployerCheck";
 import FaqList from "../components/FaqList";
 import Icon from "../components/Icon";
+import ToolIcon from "../components/ToolIcon";
 import BankLogo from "../components/BankLogo";
 import SectionIntro from "../components/SectionIntro";
 import StatStrip from "../components/StatStrip";
@@ -28,17 +21,6 @@ import {
   testimonials,
   trustItems
 } from "../data/site";
-
-const iconMap = {
-  BadgeIndianRupee,
-  BriefcaseBusiness,
-  Building2,
-  Calculator,
-  House,
-  Landmark,
-  Repeat2,
-  ShieldCheck
-};
 
 export default function HomePage() {
   return (
@@ -108,10 +90,9 @@ export default function HomePage() {
         </div>
         <div className="product-grid">
           {productTiles.map((item) => {
-            const TileIcon = iconMap[item.icon] ?? BadgeIndianRupee;
             return (
               <Link key={item.title} href={item.href} className={`product-tile tone-${item.tone}`}>
-                <span className="product-icon"><TileIcon size={31} /></span>
+                <span className="product-icon"><ToolIcon name={item.tool} size={58} /></span>
                 <strong>{item.title}</strong>
                 <small>{item.badge}</small>
               </Link>
@@ -169,7 +150,7 @@ export default function HomePage() {
         <div className="grid three">
           {features.slice(0, 6).map((feature) => (
             <article className="feature-card" key={feature.title}>
-              <span className="card-icon"><Icon name={feature.icon} size={22} /></span>
+              <span className="card-icon"><ToolIcon name={feature.tool} size={40} /></span>
               <h3>{feature.title}</h3>
               <p>{feature.body}</p>
             </article>

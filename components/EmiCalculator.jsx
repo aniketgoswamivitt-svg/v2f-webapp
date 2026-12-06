@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BarChart3, IndianRupee } from "lucide-react";
+import { BarChart3 } from "lucide-react";
+import ToolIcon from "./ToolIcon";
 
 function calculateEmi(principal, annualRate, months) {
   const monthlyRate = annualRate / 12 / 100;
@@ -55,7 +56,7 @@ export default function EmiCalculator() {
   return (
     <div className="calc-card wide">
       <div className="calc-title">
-        <span className="tool-icon emi"><IndianRupee size={22} /></span>
+        <span className="tool-icon emi"><ToolIcon name="emi" size={44} /></span>
         <div>
           <h2>EMI Calculator</h2>
           <p>Model EMI, total interest and the first year schedule.</p>

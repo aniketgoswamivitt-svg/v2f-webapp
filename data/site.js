@@ -31,6 +31,7 @@ export const loanTypes = [
 export const productTiles = [
   {
     title: "Personal Loan",
+    tool: "personal",
     badge: "Fast Match",
     href: "/personal-loan",
     icon: "BadgeIndianRupee",
@@ -38,6 +39,7 @@ export const productTiles = [
   },
   {
     title: "Employer Check",
+    tool: "employer",
     badge: "Free check",
     href: "/employer-check",
     icon: "Building2",
@@ -45,6 +47,7 @@ export const productTiles = [
   },
   {
     title: "Business Loan",
+    tool: "business",
     badge: "Working Capital",
     href: "/compare-loans",
     icon: "BriefcaseBusiness",
@@ -52,6 +55,7 @@ export const productTiles = [
   },
   {
     title: "Home Loan",
+    tool: "home",
     badge: "Long Tenure",
     href: "/compare-loans",
     icon: "House",
@@ -59,6 +63,7 @@ export const productTiles = [
   },
   {
     title: "Loan Against Property",
+    tool: "lap",
     badge: "Secured",
     href: "/compare-loans",
     icon: "Landmark",
@@ -66,6 +71,7 @@ export const productTiles = [
   },
   {
     title: "Balance Transfer",
+    tool: "transfer",
     badge: "Save EMI",
     href: "/compare-loans",
     icon: "Repeat2",
@@ -73,6 +79,7 @@ export const productTiles = [
   },
   {
     title: "EMI Calculator",
+    tool: "emi",
     badge: "Free Tool",
     href: "/emi-calculator",
     icon: "Calculator",
@@ -80,6 +87,7 @@ export const productTiles = [
   },
   {
     title: "Eligibility Check",
+    tool: "eligibility",
     badge: "Instant",
     href: "/eligibility-calculator",
     icon: "ShieldCheck",
@@ -124,31 +132,37 @@ export const lenderLogos = [
 export const features = [
   {
     title: "Lender matching",
+    tool: "compare",
     body: "We shortlist lenders that suit your salary, city, loan amount and existing EMIs.",
     icon: "Landmark"
   },
   {
     title: "Eligibility estimate",
+    tool: "eligibility",
     body: "See a realistic loan range before you apply, so you skip offers you are unlikely to get.",
     icon: "Gauge"
   },
   {
     title: "Document checklist",
+    tool: "documents",
     body: "Know exactly which papers to keep ready, whether you are salaried or self-employed.",
     icon: "FileCheck2"
   },
   {
     title: "One expert, start to finish",
+    tool: "phone",
     body: "The same V2F loan expert guides you from the first call to the lender's decision.",
     icon: "Headset"
   },
   {
     title: "Costs explained up front",
+    tool: "receipt",
     body: "Rate, processing fee and total cost are laid out side by side before you choose.",
     icon: "ReceiptIndianRupee"
   },
   {
     title: "Callback at your time",
+    tool: "calendar",
     body: "Pick a time slot and a loan expert calls you then, not in the middle of your workday.",
     icon: "CalendarClock"
   }

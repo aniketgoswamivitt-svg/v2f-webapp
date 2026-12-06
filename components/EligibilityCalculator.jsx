@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Calculator, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
+import ToolIcon from "./ToolIcon";
 
 // From the V2F brief: up to 70% of in-hand salary can go to EMIs, and every Rs. 1,800 of
 // monthly EMI supports about Rs. 1 lakh of loan (roughly 6-7 years at 11%).
@@ -43,7 +44,7 @@ export default function EligibilityCalculator({ compact = false }) {
   return (
     <div className={compact ? "calc-card compact" : "calc-card"}>
       <div className="calc-title">
-        <span className="tool-icon eligibility"><Calculator size={22} /></span>
+        <span className="tool-icon eligibility"><ToolIcon name="eligibility" size={44} /></span>
         <div>
           <h2>Instant Eligibility</h2>
           <p>Estimate using income, active EMI obligations and requested amount.</p>

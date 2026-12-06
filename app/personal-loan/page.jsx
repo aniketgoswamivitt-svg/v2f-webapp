@@ -17,6 +17,7 @@ export default function PersonalLoanPage() {
   return (
     <section className="section">
       <SectionIntro
+        level={1}
         eyebrow="Primary focus"
         title="Personal loans with guided comparison"
         body="V2F is positioned around personal loans first, while still supporting other loan products when available."

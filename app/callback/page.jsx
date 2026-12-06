@@ -10,6 +10,7 @@ export default function CallbackPage() {
   return (
     <section className="section soft">
       <SectionIntro
+        level={1}
         eyebrow="Callback"
         title="Arrange a callback"
         body="Choose a time that works for you and a V2F expert will call to discuss your loan requirements."

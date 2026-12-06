@@ -11,6 +11,7 @@ export default function ContactPage() {
   return (
     <section className="section soft">
       <SectionIntro
+        level={1}
         eyebrow="Contact"
         title="Talk to V2F"
         body="Use the lead form or contact the team directly for loan comparison and application support."

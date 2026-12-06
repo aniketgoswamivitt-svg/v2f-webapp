@@ -12,6 +12,7 @@ export default function BlogPage() {
   return (
     <section className="section">
       <SectionIntro
+        level={1}
         eyebrow="Learning center"
         title="Loan guides in plain words"
         body="Short, practical guides to comparing offers, checking eligibility and borrowing responsibly."

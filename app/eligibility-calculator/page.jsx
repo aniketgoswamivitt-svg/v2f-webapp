@@ -11,6 +11,7 @@ export default function EligibilityPage() {
   return (
     <section className="section">
       <SectionIntro
+        level={1}
         eyebrow="Eligibility"
         title="Estimate approval capacity"
         body="Enter income, existing EMIs and required amount to estimate capacity before a V2F expert maps lender fit."

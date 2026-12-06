@@ -11,6 +11,7 @@ export default function FAQPage() {
   return (
     <section className="section soft">
       <SectionIntro
+        level={1}
         eyebrow="FAQ"
         title="Frequently asked questions"
         body="Find quick answers to the most common questions about V2F, eligibility and callback support."

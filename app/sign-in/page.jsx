@@ -12,6 +12,7 @@ export default function SignInPage() {
   return (
     <section className="section soft">
       <SectionIntro
+        level={1}
         eyebrow="Customer access"
         title="Continue your V2F loan journey"
         body="Online accounts are coming soon. Until then, a V2F expert can pick up your application by phone."

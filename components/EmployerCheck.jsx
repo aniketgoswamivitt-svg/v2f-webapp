@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { ArrowRight, BadgeCheck, Building2, ChevronDown, CircleAlert, Phone } from "lucide-react";
+import { ArrowRight, BadgeCheck, ChevronDown, CircleAlert, Phone } from "lucide-react";
+import ToolIcon from "./ToolIcon";
 import CompanyAutocomplete from "./CompanyAutocomplete";
 import { contact } from "../data/site";
 import { TIERS } from "../lib/employer";
@@ -34,7 +35,7 @@ export default function EmployerCheck({ compact = false }) {
   return (
     <div className={compact ? "employer-check compact" : "employer-check"}>
       <div className="calc-title">
-        <span className="tool-icon employer"><Building2 size={22} /></span>
+        <span className="tool-icon employer"><ToolIcon name="employer" size={44} /></span>
         <div>
           <h2>Employer check</h2>
           <p>See how lenders rate your company. A better category usually means a lower rate and a higher amount.</p>

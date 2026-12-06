@@ -4,6 +4,7 @@ import { Send } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import CompanyAutocomplete from "./CompanyAutocomplete";
+import ToolIcon from "./ToolIcon";
 import { contact } from "../data/site";
 import { CALLBACK_TIMES, CONSENT_TEXT } from "../lib/leads";
 
@@ -38,7 +39,7 @@ export default function LeadForm({ title = "Start your application", showTiming 
   if (status === "sent") {
     return (
       <div className="form-card success" role="status">
-        <h2>Request received</h2>
+        <h2>Details sent</h2>
         <p>
           Thank you. A V2F loan expert will call you{showTiming ? " in the time slot you chose" : ""} to
           go through your loan options.
@@ -53,7 +54,7 @@ export default function LeadForm({ title = "Start your application", showTiming 
   return (
     <form className="form-card" onSubmit={handleSubmit}>
       <div className="form-title">
-        <span className="tool-icon form"><Send size={20} /></span>
+        <span className="tool-icon form"><ToolIcon name="phone" size={44} /></span>
         <h2>{title}</h2>
       </div>
       <div className="input-grid">
@@ -123,7 +124,7 @@ export default function LeadForm({ title = "Start your application", showTiming 
       )}
       <button className="primary-action full" type="submit" disabled={status === "sending"}>
         <Send size={18} />
-        {status === "sending" ? "Sending..." : "Submit Request"}
+        {status === "sending" ? "Sending..." : "Send my details"}
       </button>
     </form>
   );

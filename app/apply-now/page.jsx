@@ -9,6 +9,7 @@ export default function ApplyNowPage() {
   return (
     <section className="section">
       <SectionIntro
+        level={1}
         eyebrow="Apply now"
         title="Start lender matching"
         body="Share a few details and a V2F loan expert will call you to compare offers from lenders that suit your profile."
