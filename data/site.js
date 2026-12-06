@@ -23,76 +23,23 @@ export const loanTypes = [
   "Business Loans",
   "Home Loans",
   "Loan Against Property",
+  "Used Car Loans",
   "Balance Transfer",
   "Top-up Loans",
   "Overdraft"
 ];
 
 export const productTiles = [
-  {
-    title: "Personal Loan",
-    tool: "personal",
-    badge: "Fast Match",
-    href: "/personal-loan",
-    icon: "BadgeIndianRupee",
-    tone: "blue"
-  },
-  {
-    title: "Employer Check",
-    tool: "employer",
-    badge: "Free check",
-    href: "/employer-check",
-    icon: "Building2",
-    tone: "mint"
-  },
-  {
-    title: "Business Loan",
-    tool: "business",
-    badge: "Working Capital",
-    href: "/compare-loans",
-    icon: "BriefcaseBusiness",
-    tone: "orange"
-  },
-  {
-    title: "Home Loan",
-    tool: "home",
-    badge: "Long Tenure",
-    href: "/compare-loans",
-    icon: "House",
-    tone: "violet"
-  },
-  {
-    title: "Loan Against Property",
-    tool: "lap",
-    badge: "Secured",
-    href: "/compare-loans",
-    icon: "Landmark",
-    tone: "teal"
-  },
-  {
-    title: "Balance Transfer",
-    tool: "transfer",
-    badge: "Save EMI",
-    href: "/compare-loans",
-    icon: "Repeat2",
-    tone: "rose"
-  },
-  {
-    title: "EMI Calculator",
-    tool: "emi",
-    badge: "Free Tool",
-    href: "/emi-calculator",
-    icon: "Calculator",
-    tone: "green"
-  },
-  {
-    title: "Eligibility Check",
-    tool: "eligibility",
-    badge: "Instant",
-    href: "/eligibility-calculator",
-    icon: "ShieldCheck",
-    tone: "navy"
-  }
+  { title: "Personal Loan", tool: "personal", badge: "Salaried", href: "/loans/personal-loan", tone: "blue" },
+  { title: "Home Loan", tool: "home", badge: "Buy or transfer", href: "/loans/home-loan", tone: "violet" },
+  { title: "Loan Against Property", tool: "lap", badge: "Secured", href: "/loans/loan-against-property", tone: "teal" },
+  { title: "Used Car Loan", tool: "usedcar", badge: "Pre-owned", href: "/loans/used-car-loan", tone: "rose" },
+  { title: "Business Loan", tool: "business", badge: "MSME", href: "/loans/business-loan", tone: "orange" },
+  { title: "Balance Transfer", tool: "transfer", badge: "Cut your cost", href: "/balance-transfer", tone: "rose" },
+  { title: "Eligibility Check", tool: "eligibility", badge: "Instant", href: "/eligibility-calculator", tone: "navy" },
+  { title: "EMI Calculator", tool: "emi", badge: "Free tool", href: "/emi-calculator", tone: "green" },
+  { title: "Employer Check", tool: "employer", badge: "Free check", href: "/employer-check", tone: "mint" },
+  { title: "Compare Lenders", tool: "compare", badge: "13 lenders", href: "/partner-banks", tone: "blue" }
 ];
 
 export const partners = [
@@ -114,20 +61,7 @@ export const partners = [
   "Cholamandalam"
 ];
 
-export const lenderLogos = [
-  { name: "HDFC Bank", mark: "HDFC", logo: "/bank-logos/hdfc.webp", logoClass: "logo-square", accent: "#004c8f" },
-  { name: "ICICI Bank", mark: "ICICI", logo: "/bank-logos/icici.png", logoClass: "logo-square logo-icici", accent: "#d84b25" },
-  { name: "Axis Finance", mark: "AXIS", logo: "/bank-logos/axis-finance.jpg", logoClass: "logo-square", accent: "#a20e4c" },
-  { name: "Kotak Mahindra Bank", mark: "KOTAK", logo: "/bank-logos/kotak.jpg", logoClass: "logo-square logo-kotak", accent: "#ed1c24" },
-  { name: "IndusInd Bank", mark: "INDUSIND", logo: "/bank-logos/indusind.jpg", accent: "#9e302d" },
-  { name: "IDFC FIRST Bank", mark: "IDFC FIRST", logo: "/bank-logos/idfc.png", accent: "#a0252b" },
-  { name: "Bajaj Finance", mark: "BAJAJ", logo: "/bank-logos/bajaj.jpg", accent: "#0b72b8" },
-  { name: "Tata Capital", mark: "TATA", logo: "/bank-logos/tata.png", accent: "#0d579e" },
-  { name: "InCred Finance", mark: "InCred", logo: "/bank-logos/incred.jpg", accent: "#f58220" },
-  { name: "Poonawalla Fincorp", mark: "POONAWALLA", logo: "/bank-logos/poonawala.png", accent: "#183b7a" },
-  { name: "Aditya Birla Finance", mark: "ABFL", logo: "/bank-logos/abfl.jpg", accent: "#d9282a" },
-  { name: "Cholamandalam", mark: "CHOLA", logo: "/bank-logos/chola.png", accent: "#d84031" }
-];
+export { lenderLogos } from "./lenders";
 
 export const features = [
   {
@@ -182,6 +116,7 @@ export const loanTypeIcons = {
   "Business Loans": "BriefcaseBusiness",
   "Home Loans": "House",
   "Loan Against Property": "Landmark",
+  "Used Car Loans": "CarFront",
   "Balance Transfer": "Repeat2",
   "Top-up Loans": "TrendingUp",
   "Overdraft": "Wallet"
@@ -203,6 +138,22 @@ export const faqs = [
   {
     question: "Which banks are available on V2F?",
     answer: "V2F compares offers from leading banks and NBFCs, including HDFC, ICICI, Axis, Kotak, Bajaj Finance and more."
+  },
+  {
+    question: "How much of my salary can go to EMIs?",
+    answer: "Lenders cap the share of your net salary that all EMIs together may take (called FOIR). The cap depends on the lender, your salary and your employer's category, so our eligibility check shows a conservative and a standard case."
+  },
+  {
+    question: "How is my credit card counted?",
+    answer: "Not by its limit. Lenders look at what you owe and pay each month: the outstanding, the minimum due and any EMI on the card. Paying cards down before applying can raise the amount you get."
+  },
+  {
+    question: "Does a good CIBIL score mean my loan is approved?",
+    answer: "No. A score of 650 to 700+ is what many lenders look for, but they also check late payments, recent enquiries, how much credit you use, your income and your documents."
+  },
+  {
+    question: "Should I move my loan to a lower rate?",
+    answer: "Only if the saving beats the foreclosure charge and the new lender's fees. Our balance transfer check compares the full remaining cost and shows when the switch pays for itself."
   }
 ];
 

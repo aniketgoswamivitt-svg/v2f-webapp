@@ -6,7 +6,7 @@ import { useState } from "react";
 import CompanyAutocomplete from "./CompanyAutocomplete";
 import ToolIcon from "./ToolIcon";
 import { contact } from "../data/site";
-import { CALLBACK_TIMES, CONSENT_TEXT } from "../lib/leads";
+import { APPLICANT_TYPES, CALLBACK_TIMES, CONSENT_TEXT, LOAN_TYPES } from "../lib/leads";
 
 export default function LeadForm({ title = "Start your application", showTiming = false }) {
   const pathname = usePathname();
@@ -58,6 +58,20 @@ export default function LeadForm({ title = "Start your application", showTiming 
         <h2>{title}</h2>
       </div>
       <div className="input-grid">
+        <label>Loan type
+          <select name="loanType" required defaultValue="" aria-invalid={!!fieldErrors.loanType}>
+            <option value="">Choose a loan</option>
+            {LOAN_TYPES.map((type) => <option key={type}>{type}</option>)}
+          </select>
+          {errorFor("loanType")}
+        </label>
+        <label>You are
+          <select name="applicantType" required defaultValue="" aria-invalid={!!fieldErrors.applicantType}>
+            <option value="">Choose one</option>
+            {APPLICANT_TYPES.map((type) => <option key={type}>{type}</option>)}
+          </select>
+          {errorFor("applicantType")}
+        </label>
         <label>Name
           <input name="name" required autoComplete="name" placeholder="Your name" aria-invalid={!!fieldErrors.name} />
           {errorFor("name")}
@@ -111,6 +125,10 @@ export default function LeadForm({ title = "Start your application", showTiming 
       <div className="form-trap" aria-hidden="true">
         <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
+      <label className="consent">
+        <input name="balanceTransfer" value="yes" type="checkbox" />
+        I want to explore a balance transfer or debt consolidation for my existing loans or cards.
+      </label>
       <label className="consent">
         <input name="consent" value="yes" required type="checkbox" />
         {CONSENT_TEXT}

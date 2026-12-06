@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 export default function BankLogo({ lender, compact = false }) {
-  const [available, setAvailable] = useState(true);
+  const [available, setAvailable] = useState(Boolean(lender.logo));
 
   return (
     <span

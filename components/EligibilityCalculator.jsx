@@ -1,103 +1,199 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowRight, BadgeCheck, CheckCircle2, Info } from "lucide-react";
+import CompanyAutocomplete from "./CompanyAutocomplete";
 import ToolIcon from "./ToolIcon";
+import { CAT_A_MIN_SALARY, LAP_LTV, PRODUCTS, assess, inLakh, rupees } from "../lib/eligibility";
 
-// From the V2F brief: up to 70% of in-hand salary can go to EMIs, and every Rs. 1,800 of
-// monthly EMI supports about Rs. 1 lakh of loan (roughly 6-7 years at 11%).
-const SALARY_SHARE = 0.7;
-const EMI_PER_LAKH = 1800;
+const number = (value) => (value === "" ? 0 : Number(value));
 
+// Eligibility screen following the eligibility handbook: EMI-share (FOIR) scenarios,
+// credit cards counted by their dues (not their limit), and amounts at each allowed tenure.
 export default function EligibilityCalculator({ compact = false }) {
-  const [name, setName] = useState("");
-  const [company, setCompany] = useState("");
-  const [location, setLocation] = useState("");
-  const [mobile, setMobile] = useState("");
-  const [salary, setSalary] = useState(75000);
-  const [existingEmis, setExistingEmis] = useState(12000);
-  const [amount, setAmount] = useState(800000);
+  const [product, setProduct] = useState("personal");
+  const [values, setValues] = useState({
+    netSalary: "75000",
+    existingEmis: "12000",
+    cardOutstanding: "",
+    cardMinDue: "",
+    rate: String(PRODUCTS.personal.rate),
+    wanted: "800000",
+    propertyValue: ""
+  });
+  const [employer, setEmployer] = useState({ status: "idle" });
 
-  const handleSalaryChange = (e) => {
-    const val = e.target.value;
-    setSalary(val === '' ? 0 : Number(val));
+  const set = (field) => (event) => setValues((current) => ({ ...current, [field]: event.target.value }));
+
+  const chooseProduct = (key) => {
+    setProduct(key);
+    setValues((current) => ({ ...current, rate: String(PRODUCTS[key].rate) }));
   };
 
-  const handleAmountChange = (e) => {
-    const val = e.target.value;
-    setAmount(val === '' ? 0 : Number(val));
+  const checkEmployer = async (company) => {
+    setEmployer({ status: "loading", name: company.name });
+    try {
+      const res = await fetch(`/api/companies/${company.id}/lenders?name=${encodeURIComponent(company.name)}`);
+      const body = await res.json();
+      if (!res.ok) throw new Error(body.error);
+      const top = body.lenders.filter((lender) => lender.tier === "top").map((lender) => lender.name);
+      setEmployer({ status: "done", name: body.company.name, top });
+    } catch {
+      setEmployer({ status: "error", name: company.name });
+    }
   };
 
-  const handleExistingEmisChange = (e) => {
-    const val = e.target.value;
-    setExistingEmis(val === '' ? 0 : Number(val));
-  };
+  const result = useMemo(
+    () =>
+      assess({
+        product,
+        netSalary: number(values.netSalary),
+        existingEmis: number(values.existingEmis),
+        cardOutstanding: number(values.cardOutstanding),
+        cardMinDue: number(values.cardMinDue),
+        rate: number(values.rate),
+        wanted: number(values.wanted),
+        propertyValue: number(values.propertyValue),
+        employerCategoryA: employer.status === "done" ? employer.top.length > 0 : null
+      }),
+    [product, values, employer]
+  );
 
-  const result = useMemo(() => {
-    const availableEmiCapacity = Math.max(0, salary * SALARY_SHARE - existingEmis);
-    const eligibleLoan = (availableEmiCapacity / EMI_PER_LAKH) * 100000;
-    const eligibleLakhs = eligibleLoan / 100000;
-    const fitScore = amount ? Math.min(100, Math.round((eligibleLoan / amount) * 100)) : 0;
-    return { availableEmiCapacity, eligibleLakhs, eligibleLoan, fitScore };
-  }, [salary, existingEmis, amount]);
+  const config = PRODUCTS[product];
+  const years = (months) => `${months / 12} yrs`;
 
   return (
-    <div className={compact ? "calc-card compact" : "calc-card"}>
+    <div className={compact ? "calc-card compact eligibility-tool" : "calc-card eligibility-tool"}>
       <div className="calc-title">
         <span className="tool-icon eligibility"><ToolIcon name="eligibility" size={44} /></span>
         <div>
-          <h2>Instant Eligibility</h2>
-          <p>Estimate using income, active EMI obligations and requested amount.</p>
+          <h2>Eligibility check</h2>
+          <p>See roughly how much lenders may offer, from your salary and what you already repay.</p>
         </div>
       </div>
+
+      <div className="segmented" role="radiogroup" aria-label="Loan type">
+        {Object.entries(PRODUCTS).map(([key, item]) => (
+          <button
+            key={key}
+            type="button"
+            role="radio"
+            aria-checked={product === key}
+            className={product === key ? "active" : ""}
+            onClick={() => chooseProduct(key)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
       <div className="input-grid">
         <label>
-          Name
-          <input value={name} placeholder="Your full name" onChange={(e) => setName(e.target.value)} />
+          Net monthly salary
+          <input type="number" min="0" inputMode="numeric" value={values.netSalary} onChange={set("netSalary")} placeholder="In-hand salary" />
         </label>
         <label>
-          Company name
-          <input value={company} placeholder="Your employer or business" onChange={(e) => setCompany(e.target.value)} />
+          Existing loan EMIs
+          <input type="number" min="0" inputMode="numeric" value={values.existingEmis} onChange={set("existingEmis")} placeholder="Total per month" />
         </label>
         <label>
-          Location
-          <input value={location} placeholder="City or state" onChange={(e) => setLocation(e.target.value)} />
+          Credit card outstanding
+          <input type="number" min="0" inputMode="numeric" value={values.cardOutstanding} onChange={set("cardOutstanding")} placeholder="All cards, if any" />
         </label>
         <label>
-          Mobile number
-          <input value={mobile} type="tel" inputMode="tel" placeholder="10 digit mobile" onChange={(e) => setMobile(e.target.value)} />
+          Card minimum due
+          <input type="number" min="0" inputMode="numeric" value={values.cardMinDue} onChange={set("cardMinDue")} placeholder="Per month, if any" />
         </label>
         <label>
-          Monthly in-hand salary
-          <input value={salary || ''} type="number" min="0" onChange={handleSalaryChange} placeholder="Enter monthly salary" />
+          Assumed rate (% a year)
+          <input type="number" min="0" step="0.1" inputMode="decimal" value={values.rate} onChange={set("rate")} />
         </label>
         <label>
-          Existing monthly EMIs
-          <input value={existingEmis || ''} type="number" min="0" onChange={handleExistingEmisChange} placeholder="Current EMI obligations" />
+          Amount you need
+          <input type="number" min="0" inputMode="numeric" value={values.wanted} onChange={set("wanted")} placeholder="Loan amount" />
         </label>
-        <label>
-          Required loan amount
-          <input value={amount || ''} type="number" min="0" onChange={handleAmountChange} placeholder="Enter required amount" />
-        </label>
+        {config.secured && (
+          <label>
+            Property value
+            <input type="number" min="0" inputMode="numeric" value={values.propertyValue} onChange={set("propertyValue")} placeholder="Lender's valuation, roughly" />
+          </label>
+        )}
       </div>
-      <div className="result-grid">
-        <div>
-          <span>Available EMI capacity</span>
-          <strong>Rs. {Math.round(result.availableEmiCapacity).toLocaleString("en-IN")}</strong>
+
+      <label className="employer-label">
+        Your employer (optional)
+        <CompanyAutocomplete
+          name="employer"
+          placeholder="Search your company to check its category"
+          onSelect={checkEmployer}
+          onTextChange={(value) => !value.trim() && setEmployer({ status: "idle" })}
+        />
+      </label>
+      {employer.status === "loading" && <p className="employer-status">Checking {employer.name}…</p>}
+      {employer.status === "error" && <p className="employer-status">Could not check the category right now; results use the standard cases.</p>}
+      {employer.status === "done" && (
+        <p className={`employer-status ${employer.top.length ? "is-top" : ""}`}>
+          {employer.top.length ? (
+            <>
+              <BadgeCheck size={16} aria-hidden="true" /> Category A with {employer.top.slice(0, 3).join(", ")}
+              {employer.top.length > 3 ? ` and ${employer.top.length - 3} more` : ""}.
+              {result.categoryA ? " The 75% case is included." : ` The 75% case needs a net salary above ₹${CAT_A_MIN_SALARY.toLocaleString("en-IN")}.`}
+            </>
+          ) : (
+            <>Not in the top category with our lenders yet; the standard cases apply.</>
+          )}
+        </p>
+      )}
+
+      <div className="elig-result" aria-live="polite">
+        <div className="elig-headline">
+          <span>Indicative amount</span>
+          <strong>{result.best > 0 ? `Up to ${inLakh(result.best)}` : "Not enough room yet"}</strong>
+          {result.fit !== null && result.best > 0 && (
+            <div className="fit-bar" aria-label={`Covers ${result.fit}% of the amount you need`}>
+              <i style={{ width: `${result.fit}%` }} />
+              <small>{result.fit}% of the amount you need</small>
+            </div>
+          )}
         </div>
-        <div>
-          <span>Estimated eligible loan</span>
-          <strong>Rs. {Math.round(result.eligibleLoan).toLocaleString("en-IN")}</strong>
+
+        <div className="scenario-table" role="table" aria-label="Amount by scenario and tenure" style={{ "--cols": config.tenures.length }}>
+          <div className="scenario-row head" role="row">
+            <span role="columnheader">Case</span>
+            {config.tenures.map((months) => <span role="columnheader" key={months}>{years(months)}</span>)}
+          </div>
+          {result.scenarios.map((scenario) => (
+            <div className={`scenario-row ${scenario.id}`} role="row" key={scenario.id}>
+              <span role="rowheader">
+                <b>{scenario.label}</b>
+                <small>EMI share {Math.round(scenario.foir * 100)}%, room {rupees(Math.max(0, scenario.capacity))}/month</small>
+              </span>
+              {scenario.amounts.map((cell) => (
+                <span role="cell" key={cell.months} className={cell.limitedByProperty ? "capped" : ""}>
+                  {cell.amount > 0 ? inLakh(cell.amount) : "–"}
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
-        <div>
-          <span>Requirement fit</span>
-          <strong>{result.fitScore}%</strong>
+
+        {result.notes.length > 0 && (
+          <ul className="elig-notes">
+            {result.notes.map((note) => <li key={note}><Info size={15} aria-hidden="true" /> {note}</li>)}
+          </ul>
+        )}
+
+        <div className="card-actions">
+          <Link className="primary-action" href="/apply-now">Get matched with lenders <ArrowRight size={18} /></Link>
         </div>
+        <p className="disclaimer">
+          <CheckCircle2 size={16} />
+          Indicative only, at an assumed {result.rate}% rate. EMI shares are screening cases, not any lender&apos;s policy.
+          {config.secured ? ` The property limit uses ${product === "home" ? "90% / 80% / 75% of value by loan size" : `${LAP_LTV * 100}% of value`}.` : ""}
+          {" "}Lenders decide after checking your credit report, documents, employer and{config.secured ? " property" : " KYC"}.
+        </p>
       </div>
-      <p className="disclaimer">
-        <CheckCircle2 size={16} />
-        Formula used: available EMI capacity = 70% of in-hand salary minus existing EMIs; estimated loan = Rs. 1 lakh for every Rs. 1,800 of available EMI capacity. Final eligibility depends on lender policy, credit score, employer profile, age and banking history.
-      </p>
     </div>
   );
 }

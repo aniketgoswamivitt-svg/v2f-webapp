@@ -3,9 +3,19 @@ import { ArrowRight, ChevronRight, Mail, MapPin, Phone } from "lucide-react";
 import Icon from "./Icon";
 import { contact, loanTypeIcons, loanTypes, navItems } from "../data/site";
 
+const loanLinks = {
+  "Personal Loans": "/loans/personal-loan",
+  "Home Loans": "/loans/home-loan",
+  "Loan Against Property": "/loans/loan-against-property",
+  "Used Car Loans": "/loans/used-car-loan",
+  "Business Loans": "/loans/business-loan",
+  "Balance Transfer": "/balance-transfer"
+};
+
 const exploreLinks = [
   ...navItems.slice(1),
   { href: "/employer-check", label: "Employer Check" },
+  { href: "/balance-transfer", label: "Balance Transfer Check" },
   { href: "/about", label: "About V2F" },
   { href: "/faq", label: "FAQ" },
   { href: "/privacy-policy", label: "Privacy Policy" },
@@ -38,7 +48,7 @@ export default function Footer() {
             <Link
               className="footer-link"
               key={loan}
-              href={loan === "Personal Loans" ? "/personal-loan" : "/compare-loans"}
+              href={loanLinks[loan] ?? "/compare-loans"}
             >
               <Icon name={loanTypeIcons[loan]} size={16} className="footer-link-icon" />
               {loan}

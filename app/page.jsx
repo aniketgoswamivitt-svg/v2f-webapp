@@ -13,6 +13,7 @@ import ToolIcon from "../components/ToolIcon";
 import BankLogo from "../components/BankLogo";
 import SectionIntro from "../components/SectionIntro";
 import StatStrip from "../components/StatStrip";
+import { initialsOf } from "../data/lenders";
 import {
   faqs,
   features,
@@ -54,7 +55,7 @@ export default function HomePage() {
 
         <div className="hero-tools" aria-labelledby="hero-tools-title" data-parallax="0.04">
           <div className="hero-tools-head">
-            <h2 id="hero-tools-title">Loans and Cards</h2>
+            <h2 id="hero-tools-title">Loans and tools</h2>
             <Link href="/compare-loans">View all <ArrowRight size={16} /></Link>
           </div>
           <div className="hero-tool-grid">
@@ -75,7 +76,11 @@ export default function HomePage() {
               <ul className="bank-track" key={copy} aria-hidden={copy === 1 || undefined}>
                 {lenderLogos.map((lender) => (
                   <li className="bank-chip" key={lender.name} style={{ "--bank-accent": lender.accent }}>
-                    <img src={lender.logo} alt="" loading="lazy" />
+                    {lender.logo ? (
+                      <img src={lender.logo} alt="" loading="lazy" />
+                    ) : (
+                      <b className="bank-initials">{initialsOf(lender.name)}</b>
+                    )}
                     <span>{lender.name}</span>
                   </li>
                 ))}

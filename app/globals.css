@@ -3355,3 +3355,601 @@ h3 {
     font-size: 13px;
   }
 }
+
+/* ---------- Handbook features: eligibility, balance transfer, products, lenders ---------- */
+
+.hero-tool-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.bank-initials {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: #ffffff;
+  background: var(--bank-accent, var(--blue-deep));
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Eligibility check */
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 18px;
+  padding: 4px;
+  background: #f1f4f8;
+  border-radius: 12px;
+}
+
+.segmented button {
+  flex: 1 1 auto;
+  min-height: 38px;
+  padding: 8px 12px;
+  color: var(--muted);
+  background: transparent;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.segmented button.active {
+  color: var(--blue-deep);
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(10, 29, 52, 0.12);
+}
+
+.eligibility-tool .employer-label {
+  margin-top: 14px;
+}
+
+.employer-status {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.employer-status.is-top {
+  color: #0b7a52;
+}
+
+.employer-status svg {
+  margin-right: 4px;
+  vertical-align: -3px;
+}
+
+.elig-result {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.elig-headline span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.elig-headline strong {
+  display: block;
+  margin: 4px 0 10px;
+  color: var(--blue-deep);
+  font-size: clamp(26px, 3vw, 34px);
+  font-variation-settings: "wdth" 112;
+  line-height: 1.1;
+}
+
+.fit-bar {
+  position: relative;
+  height: 8px;
+  margin-bottom: 26px;
+  background: #eef2f6;
+  border-radius: 99px;
+}
+
+.fit-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, #12a26e, #2fc78f);
+  border-radius: inherit;
+  transition: width 500ms var(--ease-out);
+}
+
+.fit-bar small {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.scenario-table {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.scenario-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+.scenario-row.head {
+  padding-block: 2px;
+  background: none;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.scenario-row > span:not(:first-child) {
+  text-align: right;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.scenario-row b {
+  display: block;
+  color: var(--charcoal);
+  font-size: 14px;
+}
+
+.scenario-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.scenario-row.standard {
+  background: #fff6ef;
+  box-shadow: inset 3px 0 0 var(--orange);
+}
+
+.scenario-row.agency {
+  background: #ebf9f2;
+  box-shadow: inset 3px 0 0 #12a26e;
+}
+
+.scenario-row .capped {
+  color: #a5600b;
+}
+
+.elig-notes {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.elig-notes li {
+  display: flex;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.elig-notes svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: #2f7fd8;
+}
+
+.eligibility-tool .card-actions {
+  margin-top: 16px;
+}
+
+/* Balance transfer check */
+.input-grid.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.transfer-result {
+  margin-top: 20px;
+}
+
+.transfer-verdict {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  animation: rise-in 360ms var(--ease-out) backwards;
+}
+
+.transfer-verdict.good {
+  color: #0b7a52;
+  background: #e9f8f1;
+}
+
+.transfer-verdict.bad {
+  color: #a8291e;
+  background: #fdecea;
+}
+
+.transfer-verdict strong,
+.transfer-verdict span {
+  display: block;
+}
+
+.transfer-verdict strong {
+  font-size: 20px;
+}
+
+.transfer-verdict span {
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.compare-grid div {
+  padding: 14px 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.compare-grid span,
+.compare-grid small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.compare-grid strong {
+  display: block;
+  margin: 4px 0;
+  color: var(--blue-deep);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.topup-note {
+  margin-top: 12px;
+  padding: 12px 16px;
+  color: var(--charcoal);
+  background: #fff6ef;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.transfer-tool .card-actions {
+  margin-top: 16px;
+}
+
+/* Product pages */
+.product-hero {
+  position: relative;
+}
+
+.product-hero-icon {
+  display: grid;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 8px;
+  place-items: center;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  --tile-color: var(--orange);
+}
+
+.product-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 22px;
+}
+
+.card-heading svg {
+  margin: 0 !important;
+  color: var(--orange);
+}
+
+.product-subhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 40px 0 16px;
+  font-size: clamp(22px, 2.4vw, 30px);
+}
+
+.product-subhead svg {
+  color: var(--orange);
+}
+
+.check-list li,
+.doc-list li {
+  position: relative;
+  align-items: flex-start;
+  padding-left: 26px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.check-list li::before,
+.doc-list li::before {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  content: "";
+  background: #e9f8f1;
+  border: 5px solid #12a26e;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.doc-list li::before {
+  background: #fff3eb;
+  border-color: var(--orange);
+  border-radius: 4px;
+}
+
+.product-lenders .lender-logo-card {
+  gap: 4px;
+  min-height: 132px;
+}
+
+.lender-caption {
+  color: var(--charcoal);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.product-confirm {
+  margin-top: 14px;
+}
+
+/* Lender matrix and cards */
+.matrix-wrap {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.lender-matrix {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+.lender-matrix caption {
+  padding: 14px 18px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+}
+
+.lender-matrix th,
+.lender-matrix td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #eef2f6;
+  text-align: left;
+}
+
+.lender-matrix thead th {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.lender-matrix thead a {
+  color: var(--blue-deep);
+  text-decoration: underline;
+  text-decoration-color: rgba(10, 29, 52, 0.2);
+  text-underline-offset: 3px;
+}
+
+.lender-matrix tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.lender-matrix tbody tr:hover {
+  background: #fbfcfe;
+}
+
+.matrix-lender {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 750;
+}
+
+.matrix-lender small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.matrix-lender .bank-logo.compact {
+  width: 74px;
+  height: 38px;
+}
+
+.lender-matrix td {
+  font-size: 13.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.lender-matrix td svg,
+.matrix-key svg {
+  vertical-align: -3px;
+}
+
+.status-yes {
+  color: #0b7a52;
+}
+
+.status-verify {
+  color: #a5600b;
+}
+
+.status-unknown {
+  color: #8a93a2;
+}
+
+.matrix-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 14px;
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.lender-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.lender-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--bank-accent, var(--orange));
+  border-radius: 14px;
+}
+
+.lender-card header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.lender-card header .bank-logo.compact {
+  width: 74px;
+  height: 40px;
+}
+
+.lender-card h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.lender-card header small {
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.lender-card ul {
+  flex: 1;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--charcoal);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.lender-card li + li {
+  margin-top: 6px;
+}
+
+.lender-card footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eef2f6;
+}
+
+.lender-card footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #2f6fb8;
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+@media (max-width: 1180px) {
+  .lender-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .input-grid.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-tool-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .product-tile.hero-tile {
+    padding: 6px 0;
+  }
+
+  .hero-tile .product-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-tile .ti {
+    width: 28px;
+    height: 28px;
+  }
+
+  .hero-tile strong {
+    font-size: 10.5px;
+  }
+
+  .product-columns,
+  .lender-cards,
+  .compare-grid,
+  .input-grid.four {
+    grid-template-columns: 1fr;
+  }
+
+  .scenario-row {
+    grid-template-columns: minmax(0, 1.3fr) repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .scenario-row small {
+    font-size: 11px;
+  }
+}
