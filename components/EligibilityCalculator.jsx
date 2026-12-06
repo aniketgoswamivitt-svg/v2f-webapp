@@ -3,6 +3,11 @@
 import { useMemo, useState } from "react";
 import { Calculator, CheckCircle2 } from "lucide-react";
 
+// From the V2F brief: up to 70% of in-hand salary can go to EMIs, and every Rs. 1,800 of
+// monthly EMI supports about Rs. 1 lakh of loan (roughly 6-7 years at 11%).
+const SALARY_SHARE = 0.7;
+const EMI_PER_LAKH = 1800;
+
 export default function EligibilityCalculator({ compact = false }) {
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -28,8 +33,8 @@ export default function EligibilityCalculator({ compact = false }) {
   };
 
   const result = useMemo(() => {
-    const availableEmiCapacity = Math.max(0, salary * 0.7 - existingEmis);
-    const eligibleLoan = availableEmiCapacity * 1800;
+    const availableEmiCapacity = Math.max(0, salary * SALARY_SHARE - existingEmis);
+    const eligibleLoan = (availableEmiCapacity / EMI_PER_LAKH) * 100000;
     const eligibleLakhs = eligibleLoan / 100000;
     const fitScore = amount ? Math.min(100, Math.round((eligibleLoan / amount) * 100)) : 0;
     return { availableEmiCapacity, eligibleLakhs, eligibleLoan, fitScore };
@@ -90,7 +95,7 @@ export default function EligibilityCalculator({ compact = false }) {
       </div>
       <p className="disclaimer">
         <CheckCircle2 size={16} />
-        Formula used: available EMI capacity = 70% of in-hand salary minus existing EMIs; estimated loan = available EMI capacity x 1800. Final eligibility depends on lender policy, credit score, employer profile, age and banking history.
+        Formula used: available EMI capacity = 70% of in-hand salary minus existing EMIs; estimated loan = Rs. 1 lakh for every Rs. 1,800 of available EMI capacity. Final eligibility depends on lender policy, credit score, employer profile, age and banking history.
       </p>
     </div>
   );

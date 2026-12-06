@@ -1,54 +1,128 @@
 "use client";
 
 import { Send } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { contact } from "../data/site";
+import { CALLBACK_TIMES, CONSENT_TEXT } from "../lib/leads";
 
 export default function LeadForm({ title = "Start your application", showTiming = false }) {
-  const [submitted, setSubmitted] = useState(false);
+  const pathname = usePathname();
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
+  const [fieldErrors, setFieldErrors] = useState({});
 
-  if (submitted) {
+  async function handleSubmit(event) {
+    event.preventDefault();
+    const body = new FormData(event.currentTarget);
+    setStatus("sending");
+    setFieldErrors({});
+    try {
+      const res = await fetch("/api/leads", { method: "POST", body });
+      if (res.ok) {
+        setStatus("sent");
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 422 && data.fields) {
+        setFieldErrors(data.fields);
+        setStatus("idle");
+        return;
+      }
+      setStatus("failed");
+    } catch {
+      setStatus("failed");
+    }
+  }
+
+  if (status === "sent") {
     return (
-      <div className="form-card success">
-        <h2>Request captured</h2>
-        <p>A V2F loan expert can use this flow to call, verify consent and continue lender matching.</p>
+      <div className="form-card success" role="status">
+        <h2>Request received</h2>
+        <p>
+          Thank you. A V2F loan expert will call you{showTiming ? " in the time slot you chose" : ""} to
+          go through your loan options.
+        </p>
       </div>
     );
   }
 
+  const errorFor = (field) =>
+    fieldErrors[field] && <small className="field-error">{fieldErrors[field]}</small>;
+
   return (
-    <form className="form-card" onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }}>
+    <form className="form-card" onSubmit={handleSubmit}>
       <div className="form-title">
         <span className="tool-icon form"><Send size={20} /></span>
         <h2>{title}</h2>
       </div>
       <div className="input-grid">
-        <label>Name<input required placeholder="Your name" /></label>
-        <label>Mobile<input required placeholder="10 digit mobile" inputMode="tel" /></label>
-        <label>Company name<input required placeholder="Employer or company" /></label>
-        <label>Location<input required placeholder="City or state" /></label>
-        <label>Monthly salary<input required type="number" placeholder="In-hand salary" /></label>
-        <label>Existing EMIs<input type="number" placeholder="Monthly obligations" /></label>
-        <label>Required amount<input required type="number" placeholder="Loan amount" /></label>
+        <label>Name
+          <input name="name" required autoComplete="name" placeholder="Your name" aria-invalid={!!fieldErrors.name} />
+          {errorFor("name")}
+        </label>
+        <label>Mobile
+          <input
+            name="mobile"
+            required
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel-national"
+            pattern="[6-9][0-9]{9}"
+            title="Enter your 10-digit mobile number"
+            placeholder="10 digit mobile"
+            aria-invalid={!!fieldErrors.mobile}
+          />
+          {errorFor("mobile")}
+        </label>
+        <label>Company name
+          <input name="company" required autoComplete="organization" placeholder="Employer or company" aria-invalid={!!fieldErrors.company} />
+          {errorFor("company")}
+        </label>
+        <label>Location
+          <input name="location" required autoComplete="address-level2" placeholder="City or state" aria-invalid={!!fieldErrors.location} />
+          {errorFor("location")}
+        </label>
+        <label>Monthly salary
+          <input name="salary" required type="number" min="0" placeholder="In-hand salary" aria-invalid={!!fieldErrors.salary} />
+          {errorFor("salary")}
+        </label>
+        <label>Existing EMIs
+          <input name="existingEmis" type="number" min="0" placeholder="Monthly obligations" aria-invalid={!!fieldErrors.existingEmis} />
+          {errorFor("existingEmis")}
+        </label>
+        <label>Required amount
+          <input name="amount" required type="number" min="0" placeholder="Loan amount" aria-invalid={!!fieldErrors.amount} />
+          {errorFor("amount")}
+        </label>
         {showTiming && (
           <label>
             Preferred callback timing
-            <select required>
+            <select name="callbackTime" required aria-invalid={!!fieldErrors.callbackTime}>
               <option value="">Choose a time</option>
-              <option>9:00 AM - 11:00 AM</option>
-              <option>11:00 AM - 1:00 PM</option>
-              <option>2:00 PM - 4:00 PM</option>
-              <option>4:00 PM - 6:00 PM</option>
+              {CALLBACK_TIMES.map((time) => <option key={time}>{time}</option>)}
             </select>
+            {errorFor("callbackTime")}
           </label>
         )}
       </div>
+      <input type="hidden" name="page" value={`${pathname} - ${title}`} />
+      <div className="form-trap" aria-hidden="true">
+        <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      </div>
       <label className="consent">
-        <input required type="checkbox" />
-        I consent to be contacted by V2F for loan comparison and application assistance.
+        <input name="consent" value="yes" required type="checkbox" />
+        {CONSENT_TEXT}
       </label>
-      <button className="primary-action full" type="submit">
+      {errorFor("consent")}
+      {status === "failed" && (
+        <p className="form-error" role="alert">
+          We could not send your request just now. Please call us on{" "}
+          <a href={`tel:${contact.phone}`}>{contact.phone}</a> instead.
+        </p>
+      )}
+      <button className="primary-action full" type="submit" disabled={status === "sending"}>
         <Send size={18} />
-        Submit Request
+        {status === "sending" ? "Sending..." : "Submit Request"}
       </button>
     </form>
   );

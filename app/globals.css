@@ -1205,6 +1205,52 @@ select:focus {
   background: #effcf7;
 }
 
+.form-card .input-grid {
+  align-items: start;
+}
+
+.field-error {
+  color: #c0392b;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.form-error {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  color: #8f2418;
+  background: #fff1ef;
+  border: 1px solid #f6c9c2;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.form-error a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.form-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.primary-action:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.chart-empty {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 750;
+}
+
 .chart-panel {
   margin-top: 18px;
   padding: 18px;
