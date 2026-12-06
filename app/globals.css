@@ -2907,3 +2907,347 @@ h3 {
     opacity: 0.2;
   }
 }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+  gap: clamp(32px, 5vw, 80px);
+  padding: clamp(56px, 7vw, 96px) clamp(18px, 5vw, 72px) clamp(52px, 6vw, 84px);
+  background: linear-gradient(180deg, #fffaf6 0%, #ffffff 70%);
+}
+
+.hero-copy {
+  max-width: 640px;
+}
+
+.hero-copy h1 {
+  max-width: 19ch;
+  margin: 0 0 20px;
+  color: var(--blue-deep);
+  font-size: clamp(36px, 4.3vw, 58px);
+  font-variation-settings: "wdth" 108;
+  font-weight: 680;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.hero-lede {
+  max-width: 52ch;
+  margin: 0 0 30px;
+  color: #4d5665;
+  text-wrap: pretty;
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.6;
+}
+
+.hero-actions .primary-action,
+.hero-actions .outline-action {
+  min-height: 50px;
+  padding: 12px 22px;
+  font-size: 16px;
+}
+
+.hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--charcoal);
+  font-size: 14.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.hero-points svg {
+  flex: 0 0 auto;
+  color: #12a26e;
+}
+
+.hero-copy > * {
+  animation: rise-in 720ms var(--ease-out) backwards;
+}
+
+.hero-copy > :nth-child(2) { animation-delay: 80ms; }
+.hero-copy > :nth-child(3) { animation-delay: 160ms; }
+.hero-copy > :nth-child(4) { animation-delay: 240ms; }
+
+.hero-copy {
+  animation: none;
+}
+
+/* The lender card sits on frosted glass over the hero glows. */
+.offer-preview {
+  gap: 14px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(10, 29, 52, 0.08);
+  border-top: 0;
+  border-radius: 18px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 30px 60px -24px rgba(10, 29, 52, 0.28),
+    0 12px 24px -12px rgba(10, 29, 52, 0.12);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+
+.offer-preview-header {
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(10, 29, 52, 0.08);
+}
+
+.offer-preview-header span {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.offer-preview-header strong {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.offer-preview-header em {
+  padding: 6px 10px;
+  color: #0b7a52;
+  background: #e8f7f0;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.offer-bank-row {
+  min-height: 66px;
+  background: #ffffff;
+  border: 1px solid rgba(10, 29, 52, 0.07);
+  border-radius: 12px;
+}
+
+.offer-bank-row span {
+  font-weight: 600;
+}
+
+.offer-bank-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 12px;
+  color: var(--orange);
+  background: #fff3eb;
+  border-radius: 999px;
+  font-weight: 750;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.offer-bank-row a:hover {
+  color: #ffffff;
+  background: var(--orange);
+}
+
+.offer-preview-footer {
+  font-weight: 600;
+}
+
+@media (max-width: 920px) {
+  .hero-copy h1 {
+    max-width: 18ch;
+  }
+
+  .offer-preview {
+    max-width: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-points {
+    display: grid;
+    gap: 10px;
+  }
+}
+
+/* Hero tools panel: the loans and tools a visitor came for, on the first screen. */
+.hero-tools {
+  padding: 22px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(10, 29, 52, 0.08);
+  border-radius: 20px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 30px 60px -24px rgba(10, 29, 52, 0.26),
+    0 12px 24px -12px rgba(10, 29, 52, 0.1);
+  backdrop-filter: blur(16px) saturate(1.2);
+  animation: slide-in 760ms var(--ease-out) 120ms backwards;
+}
+
+.hero-tools-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.hero-tools-head h2 {
+  margin: 0;
+  color: var(--blue-deep);
+  font-size: 20px;
+  font-variation-settings: "wdth" 110;
+}
+
+.hero-tools-head a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--orange);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.hero-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.product-tile.hero-tile {
+  min-height: 0;
+  gap: 7px;
+  padding: 14px 6px 12px;
+  background: #ffffff;
+  border: 1px solid rgba(10, 29, 52, 0.07);
+  border-radius: 14px;
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms ease;
+}
+
+.hero-tile .product-icon {
+  width: 62px;
+  height: 62px;
+}
+
+.hero-tile strong {
+  color: var(--charcoal);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero-tile small {
+  min-height: 0;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-tile.hero-tile:hover {
+    border-color: rgba(244, 124, 32, 0.35);
+    box-shadow: 0 14px 28px -14px rgba(10, 29, 52, 0.3);
+    transform: translateY(-3px);
+  }
+
+  .hero-tile:hover .product-icon {
+    transform: none;
+  }
+}
+
+.hero + .stat-strip {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+@media (max-width: 1180px) {
+  .hero-tool-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero {
+    gap: 22px;
+    padding-top: 28px;
+  }
+
+  .hero-copy h1 {
+    margin-bottom: 12px;
+    font-size: 34px;
+  }
+
+  .hero-lede {
+    margin-bottom: 18px;
+    font-size: 16px;
+  }
+
+  .hero-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-actions .primary-action,
+  .hero-actions .outline-action {
+    padding: 12px 10px;
+    font-size: 15px;
+  }
+
+  .hero-points {
+    display: none;
+  }
+
+  /* On phones the tools become a compact icon grid that fits the first screen. */
+  .hero-tools {
+    padding: 14px 12px;
+  }
+
+  .hero-tools-head {
+    margin-bottom: 10px;
+  }
+
+  .hero-tool-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .product-tile.hero-tile {
+    gap: 5px;
+    padding: 8px 2px;
+    border-radius: 12px;
+  }
+
+  .hero-tile .product-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hero-tile .ti {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hero-tile strong {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 11.5px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .hero-tile small {
+    display: none;
+  }
+}

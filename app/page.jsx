@@ -3,7 +3,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Quote,
-  TimerReset
+  ChevronRight
 } from "lucide-react";
 import EligibilityCalculator from "../components/EligibilityCalculator";
 import EmployerCheck from "../components/EmployerCheck";
@@ -32,74 +32,43 @@ export default function HomePage() {
           <span className="glow glow-mint" data-parallax="0.12" />
         </div>
         <div className="hero-copy">
-          <h1>
-            Find the right loan for
-            <span>your next step.</span>
-          </h1>
-          <p>
-            Compare personal loan offers from leading banks and NBFCs, understand
-            your EMI and apply through a guided V2F process.
+          <h1>Compare personal loans from 16+ banks and NBFCs</h1>
+          <p className="hero-lede">
+            Check your eligibility, see your EMI and apply with one V2F loan expert
+            guiding every step.
           </p>
-          <div className="hero-benefits">
-            <span><CheckCircle2 size={18} /> Compare multiple lenders</span>
-            <span><TimerReset size={18} /> Clear, guided application</span>
-          </div>
           <div className="hero-actions">
-            <Link className="primary-action" href="/apply-now">
-              Check My Offer <ArrowRight size={18} />
+            <Link className="primary-action" href="/eligibility-calculator">
+              Check my eligibility <ArrowRight size={18} />
             </Link>
-            <Link className="outline-action" href="/compare-loans">
-              Compare Loans
+            <Link className="outline-action" href="/apply-now">
+              Apply now
             </Link>
           </div>
+          <ul className="hero-points">
+            <li><CheckCircle2 size={18} aria-hidden="true" /> Instant eligibility estimate</li>
+            <li><CheckCircle2 size={18} aria-hidden="true" /> Rates from 9.99% p.a.</li>
+            <li><CheckCircle2 size={18} aria-hidden="true" /> One expert, start to finish</li>
+          </ul>
         </div>
 
-        <div className="offer-visual" aria-label="Lender comparison preview" data-parallax="0.06">
-          <div className="offer-preview">
-            <div className="offer-preview-header">
-              <div>
-                <span>Personal loan marketplace</span>
-                <strong>Offers from leading lenders</strong>
-              </div>
-              <em>Rates from 9.99% p.a.</em>
-            </div>
-            <div className="offer-bank-list">
-              {lenderLogos.slice(0, 4).map((lender) => (
-                <div className="offer-bank-row" key={lender.name}>
-                  <BankLogo lender={lender} compact />
-                  <div>
-                    <strong>{lender.name}</strong>
-                    <span>Personal loan offers</span>
-                  </div>
-                  <Link href="/apply-now">Apply</Link>
-                </div>
-              ))}
-            </div>
-            <div className="offer-preview-footer">
-              <span>Compare rate, tenure, fees and fit before applying.</span>
-              <Link href="/compare-loans">Compare offers <ArrowRight size={16} /></Link>
-            </div>
+        <div className="hero-tools" aria-labelledby="hero-tools-title" data-parallax="0.04">
+          <div className="hero-tools-head">
+            <h2 id="hero-tools-title">Loans and Cards</h2>
+            <Link href="/compare-loans">View all <ArrowRight size={16} /></Link>
           </div>
-        </div>
-      </section>
-
-      <section className="product-section">
-        <div className="section-heading-row">
-          <h2>Loans and Cards</h2>
-          <Link href="/compare-loans">View all <ArrowRight size={16} /></Link>
-        </div>
-        <div className="product-grid">
-          {productTiles.map((item) => {
-            return (
-              <Link key={item.title} href={item.href} className={`product-tile tone-${item.tone}`}>
-                <span className="product-icon"><ToolIcon name={item.tool} size={58} /></span>
+          <div className="hero-tool-grid">
+            {productTiles.map((item) => (
+              <Link key={item.title} href={item.href} className={`product-tile hero-tile tone-${item.tone}`}>
+                <span className="product-icon"><ToolIcon name={item.tool} size={42} /></span>
                 <strong>{item.title}</strong>
                 <small>{item.badge}</small>
               </Link>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </section>
+
 
       <StatStrip />
 
