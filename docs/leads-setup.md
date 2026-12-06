@@ -11,6 +11,9 @@ Each lead looks like this:
 {
   "submittedAt": "2026-12-06T09:30:00.000Z",
   "name": "Ravi Kumar",
+  "loanType": "Personal loan",
+  "applicantType": "Salaried",
+  "balanceTransfer": false,
   "mobile": "9876543210",
   "company": "Example Pvt Ltd",
   "companyId": "578fee69-58ef-436f-8a92-eca05be25ace",
@@ -20,7 +23,7 @@ Each lead looks like this:
   "loanAmount": 800000,
   "callbackTime": "11:00 AM - 1:00 PM",
   "page": "/callback - Request a callback",
-  "consent": "I consent to be contacted by V2F for loan comparison and application assistance."
+  "consent": "I consent to be contacted by V2F and to my details being used for loan eligibility screening and application assistance."
 }
 ```
 
@@ -40,7 +43,7 @@ picked their employer from the suggestions, and empty when they typed a name tha
 ```js
 function doPost(e) {
   var lead = JSON.parse(e.postData.contents);
-  var columns = ["submittedAt", "name", "mobile", "company", "companyId", "location", "monthlySalary",
+  var columns = ["submittedAt", "name", "mobile", "company", "companyId", "loanType", "applicantType", "balanceTransfer", "location", "monthlySalary",
     "existingEmis", "loanAmount", "callbackTime", "page", "consent"];
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   if (sheet.getLastRow() === 0) sheet.appendRow(columns);

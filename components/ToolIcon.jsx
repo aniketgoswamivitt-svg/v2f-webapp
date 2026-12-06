@@ -27,6 +27,26 @@ const drawings = {
       <circle className="ti-accent" cx="34" cy="29" r="1.7" />
     </>
   ),
+  usedcar: (
+    <>
+      <path {...L} d="M2 41h44" />
+      <path {...B} d="M4 35v-5.5a3 3 0 0 1 2-2.8l3.6-8.4A4 4 0 0 1 13.3 16H28.5l8.3 9.5H41a3 3 0 0 1 3 3V35Z" />
+      <path className="ti-soft" d="M12.3 25.5 15 19.5h7.5v6Z" />
+      <path className="ti-soft" d="M25.5 19.5h2.2l5.2 6h-7.4Z" />
+      <g className="h-bob">
+        <circle {...B} cx="14" cy="35" r="4.6" />
+        <circle {...B} cx="34" cy="35" r="4.6" />
+        <circle className="ti-accent" cx="14" cy="35" r="1.7" />
+        <circle className="ti-accent" cx="34" cy="35" r="1.7" />
+      </g>
+      <g className="a-pop">
+        <g className="h-tilt" style={pivot(40, 3)}>
+          <path className="ti-accent" d="M36 3h8v9.5l-4 3.5-4-3.5Z" />
+          <circle cx="40" cy="7" r="1.4" fill="#ffffff" />
+        </g>
+      </g>
+    </>
+  ),
   employer: (
     <>
       <path {...L} d="M4 41h40" />

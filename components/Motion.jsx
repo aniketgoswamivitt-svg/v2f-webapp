@@ -110,7 +110,10 @@ export default function Motion() {
 
       // Read every position first, then write, so the browser lays out only once.
       const moves = layers.map((el) => {
+        // A layer from a page that has just been left can still be here for one frame.
+        if (!el.isConnected) return null;
         const host = el.closest("section") ?? el.parentElement;
+        if (!host) return null;
         const rect = host.getBoundingClientRect();
         if (rect.bottom < -200 || rect.top > viewport + 200) return null;
         const fromCentre = rect.top + rect.height / 2 - viewport / 2;
