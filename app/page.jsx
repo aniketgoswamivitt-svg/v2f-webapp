@@ -67,6 +67,22 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+
+        <div className="hero-banks">
+          <p className="hero-banks-label">Compare offers from 16+ banks and NBFCs, including</p>
+          <div className="bank-marquee">
+            {[0, 1].map((copy) => (
+              <ul className="bank-track" key={copy} aria-hidden={copy === 1 || undefined}>
+                {lenderLogos.map((lender) => (
+                  <li className="bank-chip" key={lender.name} style={{ "--bank-accent": lender.accent }}>
+                    <img src={lender.logo} alt="" loading="lazy" />
+                    <span>{lender.name}</span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
       </section>
 
 

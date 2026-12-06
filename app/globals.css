@@ -3251,3 +3251,107 @@ h3 {
     display: none;
   }
 }
+
+/* Hero bank strip: every lender we compare, scrolling slowly under the hero. */
+.hero-banks {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-top: clamp(8px, 2vw, 18px);
+}
+
+.hero-banks-label {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.bank-marquee {
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.bank-track {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 12px;
+  margin: 0;
+  padding: 4px 12px 4px 0;
+  list-style: none;
+  animation: bank-scroll 48s linear infinite;
+}
+
+.bank-marquee:hover .bank-track {
+  animation-play-state: paused;
+}
+
+.bank-chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 16px 0 8px;
+  background: #ffffff;
+  border: 1px solid rgba(10, 29, 52, 0.08);
+  border-bottom: 2px solid var(--bank-accent, var(--orange));
+  border-radius: 12px;
+  box-shadow: 0 6px 16px -10px rgba(10, 29, 52, 0.25);
+}
+
+.bank-chip img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.bank-chip span {
+  color: var(--charcoal);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@keyframes bank-scroll {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Reduced motion: no scrolling; the chips simply wrap. */
+@media (prefers-reduced-motion: reduce) {
+  .bank-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .bank-track {
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+    animation: none;
+  }
+
+  .bank-track[aria-hidden] {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .bank-chip {
+    height: 44px;
+    gap: 8px;
+    padding: 0 12px 0 6px;
+  }
+
+  .bank-chip img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .bank-chip span {
+    font-size: 13px;
+  }
+}
