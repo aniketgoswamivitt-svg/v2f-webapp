@@ -3953,3 +3953,283 @@ h3 {
     font-size: 11px;
   }
 }
+
+/* ---------- Lender match, DSA desk and fixes ---------- */
+
+.spouse-toggle {
+  margin-top: 12px;
+}
+
+.scenario-row small {
+  font-weight: 600;
+}
+
+.scenario-row > span small {
+  color: var(--muted);
+}
+
+.transfer-lender {
+  margin-bottom: 8px;
+}
+
+.match-form .wide-field {
+  grid-column: span 2;
+}
+
+.match-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 4px 0 16px;
+}
+
+.match-toggles .consent {
+  margin-top: 8px;
+}
+
+.match-results {
+  margin-top: 22px;
+}
+
+.match-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.match-list li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--bank-accent, var(--orange));
+  border-radius: 12px;
+  animation: rise-in 420ms var(--ease-out) backwards;
+  animation-delay: calc(var(--row, 0) * 45ms);
+}
+
+.match-amount {
+  text-align: right;
+}
+
+.match-amount strong,
+.match-amount small {
+  display: block;
+}
+
+.match-amount strong {
+  color: var(--blue-deep);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.match-amount small {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.fit-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.fit-likely { color: #08734d; background: #e6f8f0; }
+.fit-possible { color: #a5600b; background: #fff4e6; }
+.fit-unlikely { color: #a8291e; background: #fdecea; }
+
+.miss-list {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.miss-list strong {
+  color: var(--charcoal);
+}
+
+/* DSA desk */
+.desk-page .calc-card {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.desk-login {
+  display: grid;
+  max-width: 420px !important;
+  gap: 14px;
+  justify-items: start;
+}
+
+.desk-login label {
+  width: 100%;
+}
+
+.desk-head,
+.desk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.desk-head {
+  margin-bottom: 18px;
+}
+
+.desk-head h2 {
+  margin: 0 0 4px;
+}
+
+.desk-head p,
+.desk-bar span {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.desk-results {
+  margin-top: 22px;
+}
+
+.desk-bar {
+  margin-bottom: 12px;
+}
+
+.desk-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.desk-table th,
+.desk-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eef2f6;
+  text-align: left;
+  vertical-align: top;
+}
+
+.desk-table thead th {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 750;
+}
+
+.desk-table tbody tr:not(.desk-detail) {
+  cursor: pointer;
+}
+
+.desk-table tbody tr:not(.desk-detail):hover {
+  background: #fbfcfe;
+}
+
+.desk-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.desk-table td small {
+  color: var(--muted);
+}
+
+.verdict-unlikely td,
+.verdict-unlikely th {
+  color: #8a93a2;
+}
+
+.row-toggle {
+  padding: 0;
+  color: var(--blue-deep);
+  background: none;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+.desk-detail td {
+  background: #f8fafc;
+}
+
+.desk-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.desk-detail-grid h4 {
+  margin: 4px 0 8px;
+  color: var(--charcoal);
+}
+
+.desk-detail-grid ul {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  line-height: 1.5;
+}
+
+.check-rows {
+  padding-left: 0 !important;
+  list-style: none;
+}
+
+.check-rows li {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.check-rows svg {
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+.ok-yes { color: #12a26e; }
+.ok-no { color: #d9483b; }
+.ok-maybe { color: #c47a12; }
+
+.desk-meta {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 680px) {
+  .match-form .wide-field {
+    grid-column: auto;
+  }
+
+  .match-list li {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .match-amount {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .match-list .fit-badge {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .desk-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -88,13 +88,15 @@ export default function PartnerBanksPage() {
               <ul>
                 {lender.highlights.map((item) => <li key={item}>{item}</li>)}
               </ul>
-              <footer>
-                {lender.sources.map((url) => (
-                  <a key={url} href={url} target="_blank" rel="noopener noreferrer">
-                    {new URL(url).hostname.replace(/^www\./, "")} <ExternalLink size={13} aria-hidden="true" />
-                  </a>
-                ))}
-              </footer>
+              {lender.sources.length > 0 && (
+                <footer>
+                  {lender.sources.map((url) => (
+                    <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+                      {new URL(url).hostname.replace(/^www\./, "")} <ExternalLink size={13} aria-hidden="true" />
+                    </a>
+                  ))}
+                </footer>
+              )}
             </article>
           ))}
         </div>

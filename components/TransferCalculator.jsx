@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { ArrowRight, CheckCircle2, CircleAlert, TrendingDown } from "lucide-react";
 import ToolIcon from "./ToolIcon";
 import { rupees } from "../lib/eligibility";
-import { compareTransfer } from "../lib/transfer";
+import { FORECLOSURE, compareTransfer, foreclosurePct, transferReadiness } from "../lib/transfer";
 
 const fields = [
   ["outstanding", "Outstanding on current loan", "1"],
@@ -28,13 +28,20 @@ export default function TransferCalculator() {
     newRate: "11.5",
     newMonths: "36",
     processingPct: "1.5",
-    topUp: ""
+    topUp: "",
+    lender: "",
+    emisPaid: ""
   });
   const set = (field) => (event) => setValues((current) => ({ ...current, [field]: event.target.value }));
 
+  // A known lender's schedule fills in the foreclosure charge from the EMIs already paid.
+  const knownPct = values.lender && values.emisPaid !== "" ? foreclosurePct(values.lender, Number(values.emisPaid)) : null;
+  const effective = knownPct === null ? values : { ...values, foreclosurePct: String(knownPct) };
+  const readiness = transferReadiness(values.emisPaid === "" ? null : Number(values.emisPaid));
+
   const r = useMemo(
-    () => compareTransfer(Object.fromEntries(Object.entries(values).map(([key, value]) => [key, Number(value) || 0]))),
-    [values]
+    () => compareTransfer(Object.fromEntries(Object.entries(effective).map(([key, value]) => [key, Number(value) || 0]))),
+    [effective]
   );
   const ready = r.oldEmi > 0 && r.newEmi > 0;
 
@@ -48,11 +55,35 @@ export default function TransferCalculator() {
         </div>
       </div>
 
+      <div className="input-grid four transfer-lender">
+        <label>
+          Current lender
+          <select value={values.lender} onChange={set("lender")}>
+            <option value="">Other or not listed</option>
+            {Object.entries(FORECLOSURE).map(([id, item]) => <option key={id} value={id}>{item.name}</option>)}
+          </select>
+        </label>
+        <label>
+          EMIs already paid
+          <input type="number" min="0" step="1" inputMode="numeric" value={values.emisPaid} onChange={set("emisPaid")} placeholder="On this loan" />
+        </label>
+      </div>
+      {knownPct !== null && <p className="employer-status is-top">Foreclosure charge set to {knownPct}% from this lender&apos;s schedule.</p>}
+      {readiness && <p className="form-error">{readiness}</p>}
+
       <div className="input-grid four">
         {fields.map(([key, label, step]) => (
           <label key={key}>
             {label}
-            <input type="number" min="0" step={step} inputMode="decimal" value={values[key]} onChange={set(key)} />
+            <input
+              type="number"
+              min="0"
+              step={step}
+              inputMode="decimal"
+              value={effective[key]}
+              onChange={set(key)}
+              readOnly={key === "foreclosurePct" && knownPct !== null}
+            />
           </label>
         ))}
       </div>

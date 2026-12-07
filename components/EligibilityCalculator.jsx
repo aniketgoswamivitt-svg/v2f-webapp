@@ -5,12 +5,12 @@ import { useMemo, useState } from "react";
 import { ArrowRight, BadgeCheck, CheckCircle2, Info } from "lucide-react";
 import CompanyAutocomplete from "./CompanyAutocomplete";
 import ToolIcon from "./ToolIcon";
-import { CAT_A_MIN_SALARY, LAP_LTV, PRODUCTS, assess, inLakh, rupees } from "../lib/eligibility";
+import { CAT_A_MIN_SALARY, CREDIT_BANDS, LAP_LTV, PRODUCTS, assess, inLakh, rupees } from "../lib/eligibility";
 
 const number = (value) => (value === "" ? 0 : Number(value));
 
-// Eligibility screen following the eligibility handbook: EMI-share (FOIR) scenarios,
-// credit cards counted by their dues (not their limit), and amounts at each allowed tenure.
+// Eligibility screen: EMI share (FOIR) by salary band, other repayments counted the way lenders
+// count them, and the amount at each tenure capped by a salary multiple (see lib/eligibility.js).
 export default function EligibilityCalculator({ compact = false }) {
   const [product, setProduct] = useState("personal");
   const [values, setValues] = useState({
@@ -18,6 +18,10 @@ export default function EligibilityCalculator({ compact = false }) {
     existingEmis: "12000",
     cardOutstanding: "",
     cardMinDue: "",
+    goldOutstanding: "",
+    credit: "",
+    enquiries30: "",
+    spouseSalaried: false,
     rate: String(PRODUCTS.personal.rate),
     wanted: "800000",
     propertyValue: ""
@@ -52,6 +56,10 @@ export default function EligibilityCalculator({ compact = false }) {
         existingEmis: number(values.existingEmis),
         cardOutstanding: number(values.cardOutstanding),
         cardMinDue: number(values.cardMinDue),
+        goldOutstanding: number(values.goldOutstanding),
+        credit: values.credit,
+        enquiries30: number(values.enquiries30),
+        spouseSalaried: values.spouseSalaried,
         rate: number(values.rate),
         wanted: number(values.wanted),
         propertyValue: number(values.propertyValue),
@@ -106,6 +114,20 @@ export default function EligibilityCalculator({ compact = false }) {
           <input type="number" min="0" inputMode="numeric" value={values.cardMinDue} onChange={set("cardMinDue")} placeholder="Per month, if any" />
         </label>
         <label>
+          Gold loan outstanding
+          <input type="number" min="0" inputMode="numeric" value={values.goldOutstanding} onChange={set("goldOutstanding")} placeholder="If any" />
+        </label>
+        <label>
+          Credit score
+          <select value={values.credit} onChange={set("credit")}>
+            {CREDIT_BANDS.map((band) => <option key={band.id} value={band.id}>{band.label}</option>)}
+          </select>
+        </label>
+        <label>
+          Loan enquiries, last 30 days
+          <input type="number" min="0" inputMode="numeric" value={values.enquiries30} onChange={set("enquiries30")} placeholder="Applications made" />
+        </label>
+        <label>
           Assumed rate (% a year)
           <input type="number" min="0" step="0.1" inputMode="decimal" value={values.rate} onChange={set("rate")} />
         </label>
@@ -120,6 +142,15 @@ export default function EligibilityCalculator({ compact = false }) {
           </label>
         )}
       </div>
+
+      <label className="consent spouse-toggle">
+        <input
+          type="checkbox"
+          checked={values.spouseSalaried}
+          onChange={(event) => setValues((current) => ({ ...current, spouseSalaried: event.target.checked }))}
+        />
+        My spouse is salaried
+      </label>
 
       <label className="employer-label">
         Your employer (optional)
@@ -170,8 +201,8 @@ export default function EligibilityCalculator({ compact = false }) {
                 <small>EMI share {Math.round(scenario.foir * 100)}%, room {rupees(Math.max(0, scenario.capacity))}/month</small>
               </span>
               {scenario.amounts.map((cell) => (
-                <span role="cell" key={cell.months} className={cell.limitedByProperty ? "capped" : ""}>
-                  {cell.amount > 0 ? inLakh(cell.amount) : "–"}
+                <span role="cell" key={cell.months} className={cell.limitedBy ? "capped" : ""} title={cell.limitedBy ? `Limited by ${cell.limitedBy}` : undefined}>
+                  {cell.amount === null ? <small>n/a</small> : cell.amount > 0 ? inLakh(cell.amount) : "–"}
                 </span>
               ))}
             </div>
@@ -185,11 +216,11 @@ export default function EligibilityCalculator({ compact = false }) {
         )}
 
         <div className="card-actions">
-          <Link className="primary-action" href="/apply-now">Get matched with lenders <ArrowRight size={18} /></Link>
+          <Link className="primary-action" href="/lender-match">See which lenders fit you <ArrowRight size={18} /></Link>
         </div>
         <p className="disclaimer">
           <CheckCircle2 size={16} />
-          Indicative only, at an assumed {result.rate}% rate. EMI shares are screening cases, not any lender&apos;s policy.
+          Indicative only, at an assumed {result.rate}% rate. EMI shares and salary multiples are typical values, not any one lender&apos;s policy; card dues count at 5% of the outstanding and gold loans at â‚¹1,000 per lakh.
           {config.secured ? ` The property limit uses ${product === "home" ? "90% / 80% / 75% of value by loan size" : `${LAP_LTV * 100}% of value`}.` : ""}
           {" "}Lenders decide after checking your credit report, documents, employer and{config.secured ? " property" : " KYC"}.
         </p>
