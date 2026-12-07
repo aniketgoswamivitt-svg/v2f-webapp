@@ -30,3 +30,7 @@ Thumbs.db
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Confidential lender policy data and source documents: never commit (see docs/lender-policy.md)
+private/
+BANK*.pdf

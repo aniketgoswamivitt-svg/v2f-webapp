@@ -185,6 +185,66 @@ export const lenders = [
       "A vehicle, property and business (MSME) lender; whether a product is available depends on your PIN code."
     ],
     sources: ["https://www.cholamandalam.com/"]
+  },
+  {
+    id: "yes",
+    name: "YES BANK",
+    type: "Bank",
+    logo: null,
+    accent: "#0060aa",
+    products: { personal: "yes", home: "unknown", lap: "unknown", usedCar: "unknown", business: "unknown" },
+    highlights: ["Personal loans for salaried applicants, including balance transfer and top-up after a few EMIs."],
+    sources: []
+  },
+  {
+    id: "bandhan",
+    name: "Bandhan Bank",
+    type: "Bank",
+    logo: null,
+    accent: "#c8102e",
+    products: { personal: "yes", home: "unknown", lap: "unknown", usedCar: "unknown", business: "unknown" },
+    highlights: ["Salaried personal loans for government and private-sector employees."],
+    sources: []
+  },
+  {
+    id: "lnt",
+    name: "L&T Finance",
+    type: "NBFC",
+    logo: null,
+    accent: "#0a4ea2",
+    products: { personal: "yes", home: "unknown", lap: "unknown", usedCar: "unknown", business: "unknown" },
+    highlights: ["Personal loans for salaried employees of companies, government, colleges and schools."],
+    sources: []
+  },
+  {
+    id: "muthoot",
+    name: "Muthoot Finance",
+    type: "NBFC",
+    logo: null,
+    accent: "#b3121f",
+    products: { personal: "yes", home: "unknown", lap: "unknown", usedCar: "unknown", business: "unknown" },
+    highlights: ["Salaried personal loans, with higher limits for well-paid employees of top companies and government."],
+    sources: []
+  },
+  {
+    id: "finnable",
+    name: "Finnable",
+    type: "NBFC",
+    logo: null,
+    accent: "#5b2bd6",
+    products: { personal: "yes", home: "unknown", lap: "unknown", usedCar: "unknown", business: "unknown" },
+    highlights: ["Personal loans for salaried people, including first-time borrowers and smaller cities."],
+    sources: []
+  },
+  {
+    id: "fibe",
+    name: "Fibe",
+    type: "NBFC",
+    logo: null,
+    accent: "#00a37a",
+    products: { personal: "yes", home: "unknown", lap: "unknown", usedCar: "unknown", business: "unknown" },
+    highlights: ["Small, fully digital personal loans for young salaried professionals."],
+    sources: []
   }
 ];
 

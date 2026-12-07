@@ -39,7 +39,7 @@ export const productTiles = [
   { title: "Eligibility Check", tool: "eligibility", badge: "Instant", href: "/eligibility-calculator", tone: "navy" },
   { title: "EMI Calculator", tool: "emi", badge: "Free tool", href: "/emi-calculator", tone: "green" },
   { title: "Employer Check", tool: "employer", badge: "Free check", href: "/employer-check", tone: "mint" },
-  { title: "Compare Lenders", tool: "compare", badge: "13 lenders", href: "/partner-banks", tone: "blue" }
+  { title: "Lender Match", tool: "compare", badge: "Who says yes", href: "/lender-match", tone: "blue" }
 ];
 
 export const partners = [

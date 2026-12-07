@@ -14,6 +14,7 @@ const loanLinks = {
 
 const exploreLinks = [
   ...navItems.slice(1),
+  { href: "/lender-match", label: "Lender Match" },
   { href: "/employer-check", label: "Employer Check" },
   { href: "/balance-transfer", label: "Balance Transfer Check" },
   { href: "/about", label: "About V2F" },
